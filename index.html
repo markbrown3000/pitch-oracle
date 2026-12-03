@@ -240,27 +240,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .bt-pos{color:var(--good)}.bt-neg{color:var(--bad)}
 .bt-store{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--muted)}
 
-/* ---------- Darts tab ---------- */
-.dt-ev{margin:18px 0 6px}
-.dt-ev h2{font:700 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0 0 2px}
-.dt-ev h2 small{font:500 13px var(--body);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:8px}
-.dt-list{display:grid;gap:8px}
-.dt-m{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:var(--shadow)}
-.dt-m .fmt{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;margin-bottom:6px}
-.dt-p{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:2px 10px;align-items:center;padding:3px 0}
-.dt-p .dt-nm{font-weight:600;overflow-wrap:anywhere}
-.dt-p.dt-fav .dt-nm::after{content:" ✓";color:var(--accent-ink)}
-.dt-p .dt-pc{font:600 16px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
-.dt-p .dt-bar{grid-column:1/-1;height:6px;background:var(--chip);border-radius:4px;overflow:hidden}
-.dt-p .dt-bar i{display:block;height:100%;background:var(--muted)}
-.dt-p.dt-fav .dt-bar i{background:var(--accent)}
-.dt-p .dt-st{font-size:12px;color:var(--muted);grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
-.dt-form{font:600 11px var(--mono);letter-spacing:.08em}
-.dt-form .w{color:var(--good)}.dt-form .l{color:var(--bad)}
-.dt-m .acts{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.dt-m .acts .btn{padding:7px 10px;font-size:12px}
-.dt-tag{font:600 10.5px var(--body);letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--chip);color:var(--muted)}
-.dt-tag.strong{background:var(--accent);color:var(--accent-ink)}
 /* ---------- Auto bet tab ---------- */
 .at-mode{margin:0 0 14px}
 .ac-card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
@@ -314,10 +293,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   <div class="sport" id="sport" role="group" aria-label="Sport">
     <button type="button" data-s="today" aria-pressed="false">Today</button>
     <button type="button" data-s="football" aria-pressed="true">Football</button>
-    <button type="button" data-s="tennis" aria-pressed="false">Tennis</button>
-    <button type="button" data-s="darts" aria-pressed="false">Darts</button>
-    <button type="button" data-s="snooker" aria-pressed="false">Snooker</button>
-    <button type="button" data-s="us" aria-pressed="false">US sports</button>
     <button type="button" data-s="auto" aria-pressed="false">Auto bet</button>
     <button type="button" data-s="bets" aria-pressed="false">Bets</button>
   </div>
@@ -387,65 +362,11 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
   </div>
   <div id="tdView" hidden>
     <div class="seg" role="group" aria-label="Which day" id="tdDay" style="margin:4px 0 12px"><button type="button" data-v="0" aria-pressed="true">Today</button><button type="button" data-v="1" aria-pressed="false">Tomorrow</button></div>
-    <div class="label">Strongest picks, every sport</div>
+    <div class="label">Strongest picks</div>
     <div class="at-list" id="tdList" style="margin:6px 0 22px"></div>
     <div class="label" id="tdRecapH">Last weekend</div>
     <div class="rec-top" id="tdRecap"></div>
     <p class="bt-hint" id="tdRecapNote" style="margin-top:8px"></p>
-  </div>
-  <div id="usView" hidden>
-    <div class="tn-status"><div class="asof" id="usAsof">Loading US sports…</div><div class="asof">Updates itself every two hours from ESPN's scoreboards (with DraftKings odds) and Kalshi's prices.</div></div>
-    <div class="seg" role="group" aria-label="League" id="usLg" style="margin:6px 0 8px"><button type="button" data-v="nhl" aria-pressed="true">NHL</button><button type="button" data-v="nba" aria-pressed="false">NBA</button><button type="button" data-v="nfl" aria-pressed="false">NFL</button></div>
-    <div class="seg" role="group" aria-label="Pick strength" id="usStrength" style="margin:0 0 6px"><button type="button" data-v="strong" aria-pressed="true">Strong (70%+)</button><button type="button" data-v="lean" aria-pressed="false">Lean and up (60%+)</button><button type="button" data-v="all" aria-pressed="false">All</button></div>
-    <div id="usMain"></div>
-    <div class="label" style="margin-top:22px">Auto bet: every strong pick at DraftKings odds</div>
-    <div class="at-total" id="usTotal"></div>
-    <div class="rec-top" id="usRec"></div>
-    <div id="usRecent"></div>
-    <div class="label" style="margin-top:22px">Team ratings this season</div>
-    <div class="tbl" id="usRank" style="margin:6px 0 18px"></div>
-    <section class="method">
-      <h3>How the US picks work</h3>
-      <p>Each game's chance comes mostly (90%) from the market, the average of DraftKings' moneyline and Kalshi's price, nudged by a team rating built from this season's results with recent games counting more. That's the same balance as the football picks. Times are UK time; most games start in the evening or overnight.</p>
-      <p>ESPN removes odds once games finish, so there's no priced replay of earlier games: the record and the Auto bet total start from the first picks saved here on 9 November 2026. Each pick is saved with its DraftKings price just before the start. DraftKings is a US bookmaker; UK bookmakers' prices for these games are usually close.</p>
-      <p>Bet only what you can afford to lose. Free help: <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>.</p>
-    </section>
-  </div>
-  <div id="dtView" hidden>
-    <div class="tn-status"><div class="asof" id="dtAsof">Loading darts…</div><div class="asof">Updates itself every two hours from Wikipedia's PDC event pages.</div></div>
-    <div class="fgroup" style="margin:6px 0 4px"><div class="label">Pick strength</div>
-      <div class="seg" role="group" aria-label="Pick strength" id="dtStrength"><button type="button" data-v="strong" aria-pressed="true">Strong (70%+)</button><button type="button" data-v="lean" aria-pressed="false">Lean and up (60%+)</button><button type="button" data-v="all" aria-pressed="false">All</button></div></div>
-    <section id="dtWhoWrap" hidden><div class="label" style="margin-top:14px">Who wins</div><div class="who" id="dtWho"></div></section>
-    <div id="dtMain"></div>
-    <div class="label" style="margin-top:22px">How the picks have done</div>
-    <div class="rec-top" id="dtRec"></div>
-    <div id="dtRecent"></div>
-    <div class="label" style="margin-top:22px">Player ratings</div>
-    <div class="tbl" id="dtRank" style="margin:6px 0 18px"></div>
-    <section class="method">
-      <h3>How the darts picks work</h3>
-      <p>Every PDC match this year and last (TV events, the European Tour, the World Series, the Premier League and every round of every Players Championship) feeds a rating for each player, based on the legs they win and lose against whoever they play, with recent matches counting more. That's blended with each player's recent three-dart average. A player's chance of winning a match then follows from the format: first to six legs swings more than first to sixteen.</p>
-      <p>Players Championship results come from <a href="https://mastercaller.com" target="_blank" rel="noopener">Mastercaller</a>, every round. Some players raise their game on TV stages and others shrink, so each player also has a stage adjustment, learned from the gap between their stage and floor results and kept small unless the evidence is strong. "Leg win %" in the ratings table is a player's chance of winning a leg against an average tour player, on stage and on the floor. There are no free bookmaker prices for darts, so these picks come from the ratings alone, and darts isn't in Auto bet. Session times (UK) come from Mastercaller's order of play, usually a few days before each event; until then matches show the day of their round. "Who wins" plays out the rest of a knockout draw 20,000 times using these ratings.</p>
-      <p>Bet only what you can afford to lose. Free help: <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>.</p>
-    </section>
-  </div>
-  <div id="snView" hidden>
-    <div class="tn-status"><div class="asof" id="snAsof">Loading snooker…</div><div class="asof">Updates itself every three hours from Wikipedia's snooker event pages.</div></div>
-    <div class="fgroup" style="margin:6px 0 4px"><div class="label">Pick strength</div>
-      <div class="seg" role="group" aria-label="Pick strength" id="snStrength"><button type="button" data-v="strong" aria-pressed="true">Strong (70%+)</button><button type="button" data-v="lean" aria-pressed="false">Lean and up (60%+)</button><button type="button" data-v="all" aria-pressed="false">All</button></div></div>
-    <section id="snWhoWrap" hidden><div class="label" style="margin-top:14px">Who wins</div><div class="who" id="snWho"></div></section>
-    <div id="snMain"></div>
-    <div class="label" style="margin-top:22px">How the picks have done</div>
-    <div class="rec-top" id="snRec"></div>
-    <div id="snRecent"></div>
-    <div class="label" style="margin-top:22px">Player ratings</div>
-    <div class="tbl" id="snRank" style="margin:6px 0 18px"></div>
-    <section class="method">
-      <h3>How the snooker picks work</h3>
-      <p>Every ranking and invitation event this season and last that Wikipedia lists feeds a rating for each player, based on the frames they win and lose against whoever they play, with recent matches counting more. A player's chance of winning a match then follows from its length: a best-of-7 swings far more than a best-of-19 or the World Championship's best-of-35 final. "Who wins" plays out the rest of a knockout draw 20,000 times.</p>
-      <p>"Frame win %" in the ratings table is a player's chance of winning a frame against an average tour player. There are no free bookmaker prices for snooker, so these picks come from the ratings alone, and snooker isn't in Auto bet. Times aren't listed; matches show the day of their round. Tested on 950 matches this year, each predicted before it was played: the favourite won 67% of the time, and strong picks (70% or more) 76%.</p>
-      <p>Bet only what you can afford to lose. Free help: <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>.</p>
-    </section>
   </div>
   <div id="atView" hidden>
     <div class="bt-head">
@@ -527,7 +448,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
         <form class="bt-form" id="btForm" novalidate>
           <div class="bt-f bt-c2"><label for="btDate">Date</label><input id="btDate" type="date"></div>
           <div class="bt-f bt-c2"><label for="btMarket">Bet type</label>
-            <select id="btMarket"><option>Match result</option><option>Next goal</option><option>Both teams to score</option><option>Over/under goals</option><option>Correct score</option><option>Accumulator</option><option>Tennis</option><option>Darts</option><option>Snooker</option><option>NHL</option><option>NBA</option><option>NFL</option><option>Other</option></select></div>
+            <select id="btMarket"><option>Match result</option><option>Next goal</option><option>Both teams to score</option><option>Over/under goals</option><option>Correct score</option><option>Accumulator</option><option>Other</option></select></div>
           <div class="bt-f bt-c2"><label for="btBook">Bookmaker</label><input id="btBook" type="text" value="Bet365" autocomplete="off"></div>
           <div class="bt-f bt-c6"><label for="btEvent">Match or event</label><input id="btEvent" type="text" placeholder="e.g. Arsenal v Chelsea" autocomplete="off"></div>
           <div class="bt-f bt-c6"><label for="btSel">Your pick</label><input id="btSel" type="text" placeholder="e.g. Arsenal to win" autocomplete="off"></div>
@@ -562,64 +483,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
       <h3>About the bet log</h3>
       <p>Profit counts settled bets only. "Beat the closing odds" compares the odds you took with the price just before kick-off; doing that more often than not is the best sign of good betting, even through a losing run. Paper bets let you test an idea without staking anything.</p>
       <p>Set a limit you're happy to lose. Free help and tools: <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a> and <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare</a>.</p>
-    </section>
-  </div>
-  <div id="tnView" hidden>
-    <div class="tn-status">
-      <div class="asof" id="tnAsof">Loading tennis…</div>
-      <div class="asof">Refreshes itself four times a day: 7:47am, 11:47am, 3:47pm and 7:47pm</div>
-      <div class="refresh" id="tnRefreshBox" hidden>
-        <button class="btn ghost" id="tnRefreshBtn" type="button">Refresh now</button>
-        <span class="confirm" id="tnRefreshConfirm" hidden>Pull today's matches and ratings now? <button class="btn" id="tnRefreshYes" type="button">Yes, refresh</button> <button class="clear" id="tnRefreshNo" type="button">Cancel</button></span>
-        <span class="asof" id="tnRefreshMsg"></span>
-      </div>
-    </div>
-    <nav class="tabs" id="tnTours" aria-label="Tour"></nav>
-    <section class="filters" aria-label="Filter matches">
-      <div class="fgroup search">
-        <label class="label" for="tnQ">Find a player</label>
-        <div class="frow"><input type="search" id="tnQ" placeholder="e.g. Draper, Raducanu, Sinner" autocomplete="off" list="tnPlayerList"><datalist id="tnPlayerList"></datalist></div>
-      </div>
-      <div class="fgroup">
-        <div class="label">Dates</div>
-        <div class="frow"><input type="date" id="tnDFrom" aria-label="From date"><span class="to">to</span><input type="date" id="tnDTo" aria-label="To date"></div>
-        <div class="seg" id="tnDayPresets"></div>
-      </div>
-      <div class="fgroup">
-        <div class="label">Start time (UK)</div>
-        <div class="frow"><input type="time" id="tnTFrom" aria-label="From time"><span class="to">to</span><input type="time" id="tnTTo" aria-label="To time"></div>
-        <div class="seg" id="tnTimePresets"></div>
-      </div>
-      <div class="fgroup">
-        <div class="label">Pick strength</div>
-        <div class="seg" id="tnStrength"></div>
-      </div>
-      <button class="clear" id="tnClearF" type="button">Clear filters</button>
-      <div class="fsum" id="tnFsum"></div>
-    </section>
-    <section id="tnBankWrap" hidden>
-      <div class="label">Strongest picks coming up</div>
-      <div class="bankers" id="tnBankers"></div>
-    </section>
-    <section id="tnWhoWrap" hidden>
-      <div class="label">Who wins</div>
-      <div class="who" id="tnWho"></div>
-    </section>
-    <main id="tnMain"></main>
-    <section class="results" id="tnResults" hidden>
-      <h3>Recent results</h3>
-      <p class="rsum" id="tnRsum"></p>
-      <div class="list" id="tnRlist"></div>
-    </section>
-    <section class="record" id="tnRecord">
-      <h3>Track record</h3>
-      <div id="tnRecBody"><div class="empty">Every pick is saved before the first serve and scored once the match finishes. The first scores appear after today's matches.</div></div>
-    </section>
-    <section class="method">
-      <h3>How the numbers work</h3>
-      <p>Every pick starts from each player's Elo rating from Tennis Abstract, built from every tour and Challenger result: beating a top player lifts it more than beating someone ranked 200th. There's a separate rating for hard courts, clay and grass, each mixed with the overall one, and between Tennis Abstract's weekly updates each result nudges both players' ratings a little. A 100-point gap is about 64%, 200 about 76%. Men's Grand Slam matches are best of five, which helps the better player, so those chances are stretched.</p>
-      <p>Where there's a betting market it's blended in and counts for most of the pick. Prices come from two prediction markets, Kalshi and Polymarket, averaged when both price a match; Polymarket also covers most Challenger and WTA 125 matches. Prices are re-read four times a day, so most picks are set within a few hours of the start, when prices are sharpest. Replaying every ATP and WTA tour match of 2024, 2025 and 2026 (about 15,000 matches) showed why: the market's favourite won 68–69% of the time, against 65–66% for ratings alone, because the market already knows about injuries, illness and withdrawals. The replay also set three smaller adjustments: indoor hard courts weigh each player's indoor record; playing more matches in the last week is a small plus (it usually means good form, not tiredness); and coming back from a break of six weeks or more is a small minus. Without a market, a games-won rating also counts a little for the men: winning 6–1 6–2 says more than 7–6 7–6.</p>
-      <p>The replay's 2026 test showed the numbers are honest: matches picked at 70–80% were won 75–77% of the time. A pick is marked strong at 75% or more. The track record also shows how the market alone and the ratings alone would have done on the same picks. Only singles are shown, and only when both players have a rating (roughly the top 330 men and women). For fun, not for staking money.</p>
     </section>
   </div>
 </div>
@@ -1861,406 +1724,24 @@ async function loadLive(){
   }catch(e){}
 }
 
-/* ---------- tennis ---------- */
-const TN_TRIGGER_ID="trig_019WhootCPR6Yp5AEkq623yK";
-const TN_TOURS=[["all","All tours"],["fav","★ Favourites"],["atp","ATP"],["wta","WTA"],["chal","Challenger"],["w125","WTA 125"]];
-let TN_FAVS=[];try{const f=JSON.parse(localStorage.getItem("tnFavs")||"[]");if(Array.isArray(f))TN_FAVS=f}catch(e){}
-const tnIsFav=n=>TN_FAVS.includes(n);
-function tnToggleFav(n){const i=TN_FAVS.indexOf(n);if(i>=0)TN_FAVS.splice(i,1);else TN_FAVS.push(n);try{localStorage.setItem("tnFavs",JSON.stringify(TN_FAVS))}catch(e){}renderTennis()}
-/* ---------- tennis filters ---------- */
-const tnSaveF=()=>{tn.open=null;try{localStorage.setItem("tnF",JSON.stringify(tn.f))}catch(e){}};
-const TN_STRENGTH=[["All picks",""],["Strong (75%+)","strong"],["Strong and lean (60%+)","lean"]];
-const tnConf=p=>Math.max(p.pa,100-p.pa);
-function tnKeep(p,{dates=true,times=true,strength=true}={}){
-  const F=tn.f,d=new Date(p.start),dk=keyFmt.format(d),tk=hmFmt(d);
-  if(tn.q){const q=fold(tn.q);if(!fold(p.a).includes(q)&&!fold(p.b).includes(q))return false}
-  if(dates&&F.dFrom&&dk<F.dFrom)return false;
-  if(dates&&F.dTo&&dk>F.dTo)return false;
-  if(times&&F.tFrom&&tk<F.tFrom)return false;
-  if(times&&F.tTo&&tk>F.tTo)return false;
-  if(strength&&F.strength==="strong"&&tnConf(p)<75)return false;
-  if(strength&&F.strength==="lean"&&tnConf(p)<60)return false;
-  return true;
-}
-const tnFiltersOn=()=>!!(tn.q||tn.f.dFrom||tn.f.dTo||tn.f.tFrom||tn.f.tTo||tn.f.strength);
-function tnFilterSummary(n){
-  const F=tn.f,parts=[];
-  if(tn.q)parts.push(`players matching "${tn.q}"`);
-  if(F.dFrom||F.dTo){const a=F.dFrom?shortDay.format(new Date(F.dFrom+"T12:00:00Z")):"",b=F.dTo?shortDay.format(new Date(F.dTo+"T12:00:00Z")):"";parts.push(a&&b?(a===b?a:a+" to "+b):a?"from "+a:"until "+b)}
-  if(F.tFrom||F.tTo)parts.push(F.tFrom&&F.tTo?"starting "+fmtTime(F.tFrom)+" – "+fmtTime(F.tTo):F.tFrom?"starting after "+fmtTime(F.tFrom):"starting before "+fmtTime(F.tTo));
-  if(F.strength)parts.push(F.strength==="strong"?"strong picks only (75%+)":"strong and lean picks (60%+)");
-  return parts.length?n+(n===1?" match":" matches")+" · "+parts.join(" · "):"";
-}
-function renderTnFilters(players){
-  const F=tn.f;
-  [["tnDFrom","dFrom"],["tnDTo","dTo"],["tnTFrom","tFrom"],["tnTTo","tTo"]].forEach(([id,k])=>{const i=document.getElementById(id);if(i.value!==F[k])i.value=F[k]});
-  const mk=(box,list,a,b)=>{box.replaceChildren();list.forEach(([n,x,y])=>{const bt=el("button",null,n);bt.type="button";bt.setAttribute("aria-pressed",String(F[a]===x&&F[b]===y));bt.onclick=()=>{F[a]=x;F[b]=y;tnSaveF();renderTennis()};box.append(bt)})};
-  mk(document.getElementById("tnDayPresets"),dayPresets(),"dFrom","dTo");
-  mk(document.getElementById("tnTimePresets"),TIME_PRESETS,"tFrom","tTo");
-  const sb=document.getElementById("tnStrength");sb.replaceChildren();
-  TN_STRENGTH.forEach(([n,v])=>{const bt=el("button",null,n);bt.type="button";bt.setAttribute("aria-pressed",String((F.strength||"")===v));bt.onclick=()=>{F.strength=v;tnSaveF();renderTennis()};sb.append(bt)});
-  document.getElementById("tnClearF").hidden=!tnFiltersOn();
-  const q=document.getElementById("tnQ");if(document.activeElement!==q&&q.value!==tn.q)q.value=tn.q;
-  const dl=document.getElementById("tnPlayerList");if(dl.childElementCount!==players.length)dl.replaceChildren(...players.map(n=>{const o=document.createElement("option");o.value=n;return o}));
-}
-const tnInTour=p=>tn.tour==="all"||(tn.tour==="fav"?(tnIsFav(p.a)||tnIsFav(p.b)):p.t===tn.tour);
-/* live chance from the score at the last refresh: work out the per-game edge that gives the pre-match chance, then play out the rest */
-function tnSetP(q,a,b){const m={};const f=(x,y)=>{const k=x*20+y;if(k in m)return m[k];let v;if(x>=6&&x-y>=2)v=1;else if(y>=6&&y-x>=2)v=0;else if(x===6&&y===6)v=q;else if(x>=7||y>=7)v=x>y?1:0;else v=q*f(x+1,y)+(1-q)*f(x,y+1);return m[k]=v};return f(a,b)}
-function tnMatchP(q,bo,sa,sb,ga,gb){const need=bo===5?3:2,s0=tnSetP(q,0,0);const m={};const f=(x,y,first)=>{if(x>=need)return 1;if(y>=need)return 0;const k=x*10+y+(first?100:0);if(k in m)return m[k];const s=first?tnSetP(q,ga,gb):s0;return m[k]=s*f(x+1,y,false)+(1-s)*f(x,y+1,false)};return f(sa,sb,true)}
-function tnLive(p){
-  if(p.st!=="in_progress"||!p.sc||p.pa==null)return null;
-  const sets=p.sc.split(" ").map(s=>s.split("-").map(Number)).filter(s=>s.length===2&&!s.some(isNaN));
-  let sa=0,sb=0,ga=0,gb=0;
-  sets.forEach(([x,y],i)=>{const done=(Math.max(x,y)>=6&&Math.abs(x-y)>=2)||Math.max(x,y)>=7;if(done&&i<sets.length-1||done&&i===sets.length-1&&(x!==y)){if(x>y)sa++;else sb++}else{ga=x;gb=y}});
-  const bo=p.bo||3,pre=p.pa/100;let lo=0.3,hi=0.7;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(tnMatchP(m,bo,0,0,0,0)<pre)lo=m;else hi=m}
-  const q=(lo+hi)/2;return Math.round(100*tnMatchP(q,bo,sa,sb,ga,gb));
-}
-const TN_TOUR_NAME={atp:"ATP",wta:"WTA",chal:"Challenger",w125:"WTA 125"};
-const SURF_NAME={hard:"hard court",hardin:"indoor hard court",clay:"clay",grass:"grass"};
-const tn={doc:null,tour:"all",open:null,msg:"Loading tennis…"};
-tn.f={dFrom:"",dTo:"",tFrom:"",tTo:"",strength:""};tn.q="";
-try{const f=JSON.parse(localStorage.getItem("tnF")||"null");if(f)Object.assign(tn.f,f)}catch(e){}
-
-try{const t=localStorage.getItem("tnTour");if(t&&TN_TOURS.some(x=>x[0]===t))tn.tour=t}catch(e){}
-let sport="football";try{const s=localStorage.getItem("poSport");if(s==="tennis"||s==="bets"||s==="auto"||s==="darts"||s==="snooker"||s==="today"||s==="us")sport=s}catch(e){}
+/* ---------- tabs ---------- */
+let sport="football";try{const s=localStorage.getItem("poSport");if(s==="bets"||s==="auto"||s==="today")sport=s}catch(e){}
 function setSport(s){sport=s;try{localStorage.setItem("poSport",s)}catch(e){}renderSport()}
 function renderSport(){
   document.querySelectorAll("#sport button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===sport)));
   document.getElementById("fbView").hidden=sport!=="football";
   document.getElementById("fbStatus").hidden=sport!=="football";
-  document.getElementById("tnView").hidden=sport!=="tennis";
   document.getElementById("btView").hidden=sport!=="bets";
   document.getElementById("atView").hidden=sport!=="auto";
-  document.getElementById("dtView").hidden=sport!=="darts";
   document.getElementById("tdView").hidden=sport!=="today";
-  document.getElementById("usView").hidden=sport!=="us";
-  document.getElementById("snView").hidden=sport!=="snooker";
   document.getElementById("rota").hidden=sport==="bets"||sport==="auto";
-  document.getElementById("tagline").textContent=sport==="tennis"?"Match Predictor · ATP & WTA tennis":sport==="bets"?"Your bet log":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Match Predictor · today's best picks":sport==="us"?"Match Predictor · NHL, NBA and NFL":sport==="darts"?"Match Predictor · PDC darts":sport==="snooker"?"Match Predictor · snooker":"Match Predictor · 37 leagues";
+  document.getElementById("tagline").textContent=sport==="bets"?"Your bet log":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Match Predictor · today's best picks":"Match Predictor · 37 leagues";
   if(sport==="bets")btRender();
   if(sport==="auto")atRender();
   if(sport==="today")tdRender();
-  if(sport==="us")usRender();
-  if(sport==="darts")dtRender();
-  if(sport==="snooker")snRender();
-  if(sport==="tennis")renderTennis();
-  if(sport==="today")tdRender();
 }
 document.querySelectorAll("#sport button").forEach(b=>b.onclick=()=>setSport(b.dataset.s));
-[["tnDFrom","dFrom"],["tnDTo","dTo"],["tnTFrom","tFrom"],["tnTTo","tTo"]].forEach(([id,k])=>document.getElementById(id).addEventListener("change",e=>{tn.f[k]=e.target.value;if(k==="dFrom"&&tn.f.dTo&&tn.f.dTo<tn.f.dFrom)tn.f.dTo=tn.f.dFrom;tnSaveF();renderTennis()}));
-document.getElementById("tnClearF").onclick=()=>{tn.f={dFrom:"",dTo:"",tFrom:"",tTo:"",strength:""};tn.q="";tnSaveF();renderTennis()};
-document.getElementById("tnQ").addEventListener("input",e=>{tn.q=e.target.value;tn.open=null;renderTennis()});
-const tnFav=p=>p.pa>=50?{side:"A",name:p.a,conf:p.pa}:{side:"B",name:p.b,conf:100-p.pa};
-const tnWord=c=>c>=75?"Strong":c>=60?"Lean":"Toss-up";
-const tnStarted=p=>p.st==="in_progress"||(p.st!=="final"&&new Date(p.start)<=new Date());
-function tnWhy(p){
-  const f=tnFav(p),A=f.side==="A",u=A?p.b:p.a,sn=SURF_NAME[p.s]||p.s,side=x=>x==null?null:Math.round(A?x:100-x);
-  const fr=A?p.ra:p.rb,ur=A?p.rb:p.ra,gap=fr-ur,parts=[];
-  if(p.pm!=null)parts.push(`The betting market makes ${f.name} ${side(p.pm)}%, and the market counts most: in a replay of 2024–26 it was right more often than any rating.`);
-  parts.push(gap<15?`On ${sn} their ratings are level (${fr} v ${ur}).`:gap>0?`${f.name}'s ${sn} rating is ${gap} points higher (${fr} v ${ur}), worth ${side(p.pe)}% on its own.`:`${u}'s ${sn} rating is ${-gap} points higher (${ur} v ${fr}), so the ratings alone favour ${u} (${100-side(p.pe)}%).`);
-  if(p.pg!=null&&p.pm==null)parts.push(side(p.pg)>=50?`Games won over recent seasons also favour ${f.name} (${side(p.pg)}%).`:`Games won over recent seasons lean to ${u} (${100-side(p.pg)}%).`);
-  const fm=A?p.form:-(p.form||0);
-  if(p.form)parts.push(fm>0?`${f.name} has played ${fm} more match${fm>1?"es":""} than ${u} in the last week, which in the replay meant good form more often than tiredness.`:`${u} has played ${-fm} more match${-fm>1?"es":""} in the last week, a small plus for ${u}.`);
-  if(p.lay){const lw=(A?p.lay:-p.lay)>0?f.name:u;parts.push(`${lw} is coming back from a long break, which knocks a little off.`)}
-  if(p.s==="hardin")parts.push("Indoor hard court: each player's indoor record is weighed a little.");
-  if(p.bo===5)parts.push("Best of five sets, which gives the stronger player more time to come through.");
-  return parts.join(" ");
-}
-function tnRow(p){
-  const f=tnFav(p),strong=f.conf>=75,live=p.st==="in_progress";
-  const wrap=el("div","m"),row=el("button","row tnrow");row.type="button";row.setAttribute("aria-expanded",String(tn.open===p.id));
-  const ko=el("div","ko");ko.append(el("b",null,live?"LIVE":tnStarted(p)?"STARTED":hmFmt(new Date(p.start))));
-  if(!live&&!tnStarted(p))ko.append(document.createTextNode({atp:"ATP",wta:"WTA",chal:"CHAL",w125:"W125"}[p.t]||""));
-  const teams=el("div","teams");
-  [["A",p.a,p.ka,p.ra],["B",p.b,p.kb,p.rb]].forEach(([k,n,rk,r])=>{const d=el("div",f.side===k?"fav":null);if(tnIsFav(n))d.append(el("span","star","★"));d.append(document.createTextNode(n));if(rk)d.append(el("span","pos","#"+rk));teams.append(d)});
-  const meta=el("div","meta",p.n+(p.bo===5?" · best of 5":""));if(live&&p.sc){const lv=tnLive(p);meta.textContent+=" · "+p.sc+(lv!=null?` · now ${lv>=50?p.a:p.b} ${Math.max(lv,100-lv)}%`:"")}teams.append(meta);
-  const probs=el("div","probs"),bar=el("div","bar");
-  const sa=el("span","h",Math.round(p.pa)+"%"),sb=el("span","a",Math.round(100-p.pa)+"%");sa.style.width=p.pa+"%";sb.style.width=(100-p.pa)+"%";bar.append(sa,sb);
-  const lg=el("div","bar-legend");const sur=n=>String(n).split(" ").slice(-1)[0];lg.append(el("span",null,sur(p.a)),el("span",null,sur(p.b)));probs.append(bar,lg);
-  const pk=el("div","pick "+f.side+(strong?" strong":""));pk.append(el("b",null,Math.round(f.conf)+"%"),el("small",null,tnWord(f.conf)));
-  row.append(ko,teams,probs,pk);
-  row.onclick=()=>{tn.open=tn.open===p.id?null:p.id;renderTennis()};
-  wrap.append(row);
-  if(tn.open===p.id){
-    const d=el("div","detail"),st=el("div","stats");
-    [["Market"+((p.msrc||[]).length>1?"s (avg of 2)":""),p.pm!=null?Math.round(p.pm)+"–"+Math.round(100-p.pm):"none"],["Ratings alone",p.pe!=null?Math.round(p.pe)+"–"+Math.round(100-p.pe):"–"],["Surface",(SURF_NAME[p.s]||p.s).replace(/^./,c=>c.toUpperCase())+", best of "+p.bo],["Starts",shortDay.format(new Date(p.start))+", "+hmFmt(new Date(p.start))]]
-      .forEach(([l,v])=>{const s=el("div","stat");s.append(el("div","label",l),el("div","v",v));st.append(s)});
-    const act=el("div","actions");[p.a,p.b].forEach(n=>{const b=el("button","btn fav"+(tnIsFav(n)?" on":""),(tnIsFav(n)?"★ Following ":"☆ Follow ")+n);b.type="button";b.onclick=e=>{e.stopPropagation();tnToggleFav(n)};act.append(b)});
-    const lv=tnLive(p);
-    d.append(st,el("div","why",tnWhy(p)+(lv!=null?` At the last refresh the score was ${p.sc}, which made it ${lv>=50?p.a:p.b} ${Math.max(lv,100-lv)}% (tap Refresh now for the latest).`:"")),act);wrap.append(d);
-  }
-  return wrap;
-}
-function renderTennis(){
-  const D=tn.doc;
-  const tours=document.getElementById("tnTours");tours.replaceChildren();
-  TN_TOURS.forEach(([k,n])=>{const b=el("button",null,n);b.type="button";b.setAttribute("aria-pressed",String(tn.tour===k));b.onclick=()=>{tn.tour=k;tn.open=null;try{localStorage.setItem("tnTour",k)}catch(e){}renderTennis()};tours.append(b)});
-  const main=document.getElementById("tnMain");main.replaceChildren();
-  const asof=document.getElementById("tnAsof");
-  if(!D){renderTnFilters([]);asof.textContent=tn.msg;main.append(el("div","empty","Tennis picks appear here after the first refresh. Matches are added through the day, four times a day."));document.getElementById("tnBankWrap").hidden=true;document.getElementById("tnResults").hidden=true;renderTnRecord();return}
-  asof.textContent=`Picks as of ${dayFmt.format(new Date(D.updated))}, ${timeFmt.format(new Date(D.updated))}`+(D.eloAsof?` · player ratings from ${shortDay.format(new Date(D.eloAsof+"T12:00:00Z"))}`:"");
-  const every=Object.entries(D.picks||{}).map(([id,p])=>({id,...p})).filter(p=>p.pa!=null);
-  renderTnFilters([...new Set(every.flatMap(p=>[p.a,p.b]))].sort());
-  const all=every.filter(p=>tnInTour(p)&&tnKeep(p));
-  const open=all.filter(p=>p.res==null).sort((x,y)=>x.start.localeCompare(y.start));
-  document.getElementById("tnFsum").textContent=tnFilterSummary(open.length);
-  const upcoming=open.filter(p=>!tnStarted(p));
-  const bw=document.getElementById("tnBankWrap"),bk=document.getElementById("tnBankers");bk.replaceChildren();
-  const today=keyFmt.format(new Date()),soon=upcoming.filter(p=>keyFmt.format(new Date(p.start))<=addDays(today,1));
-  const best=[...soon].sort((x,y)=>tnFav(y).conf-tnFav(x).conf).slice(0,3);
-  bw.hidden=!best.length;
-  best.forEach(p=>{const f=tnFav(p),b=el("button","banker");b.type="button";b.append(el("div","pct",Math.round(f.conf)+"%"),el("div","who",f.name),el("div","vs","v "+(f.side==="A"?p.b:p.a)+" · "+hmFmt(new Date(p.start))));b.onclick=()=>{tn.open=p.id;renderTennis();document.getElementById("tn-"+p.id)?.scrollIntoView({block:"center"})};bk.append(b)});
-  renderTnOutrights(D);
-  if(!open.length){
-    const n=Object.keys(D.picks||{}).length;
-    const off=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return (m===10&&dd>=24)||m===11})();
-    if(tnFiltersOn()&&!off)main.append(el("div","empty",tn.q?`No upcoming match for a player matching "${tn.q}" with these filters. Check the spelling, or clear the other filters.`:"No matches fit these filters. Widen the dates, times or pick strength, or clear the filters."));
-    else main.append(el("div","empty",off?"The tennis season is over for the year. The new one starts with the United Cup, Brisbane and Auckland around New Year, and picks will appear here again then."
-      :n?"No matches waiting on this tour right now. Today's and tomorrow's matches are added four times a day."
-      :"No upcoming matches loaded yet. Today's and tomorrow's matches are added four times a day; if you've just tapped Refresh now, give it about ten minutes."));
-  }
-  const byDay={};open.forEach(p=>{const k=keyFmt.format(new Date(p.start));(byDay[k]=byDay[k]||[]).push(p)});
-  Object.keys(byDay).sort().forEach(k=>{
-    const sec=el("section","day"),h=el("h2",null,dayFmt.format(new Date(k+"T12:00:00Z")));
-    h.append(el("small",null,byDay[k].length+(byDay[k].length===1?" match":" matches")));sec.append(h);
-    const list=el("div","list");byDay[k].forEach(p=>{const r=tnRow(p);r.id="tn-"+p.id;list.append(r)});sec.append(list);main.append(sec);
-  });
-  // recent results
-  const done=all.filter(p=>p.res!=null).sort((x,y)=>y.start.localeCompare(x.start));
-  const rs=document.getElementById("tnResults"),rl=document.getElementById("tnRlist");rl.replaceChildren();rs.hidden=!done.length;
-  if(done.length){
-    const ok=done.filter(p=>p.ok).length;
-    document.getElementById("tnRsum").textContent=`${ok} of ${done.length} picks right `+(tnFiltersOn()?"for these filters ":"")+`over the last two weeks`+(tn.tour!=="all"?` (${TN_TOUR_NAME[tn.tour]})`:"")+".";
-    done.slice(0,40).forEach(p=>{const f=tnFav(p),w=p.res==="a"?p.a:p.b,l=p.res==="a"?p.b:p.a;
-      const r=el("div","rrow");r.append(el("div","ko",shortDay.format(new Date(p.start)).replace(/^\w+ /,"")));
-      const t=el("div",null);t.append(el("span","sc",`${w} beat ${l}`+(p.sc?" "+p.sc:"")),el("span","pk",`Picked ${f.name} at ${Math.round(f.conf)}% · ${p.n}`));
-      r.append(t,el("span","res "+(p.ok?"ok":"no"),p.ok?"Right":"Wrong"));rl.append(r)});
-  }
-  renderTnRecord();
-}
-function renderTnOutrights(D){
-  const box=document.getElementById("tnWho");box.replaceChildren();
-  const list=(D.outrights||[]).filter(o=>tn.tour==="all"||tn.tour==="fav"||o.tour===tn.tour||(tn.tour==="chal"&&false));
-  document.getElementById("tnWhoWrap").hidden=!list.length;
-  list.forEach(o=>{
-    const card=el("div","who-card"),h=el("div","who-h");h.append(el("b",null,o.tournament),el("span",null,(o.round?o.round+" · ":"")+(SURF_NAME[o.surface]||o.surface)));card.append(h);
-    const ps=(tn.tour==="fav"?o.players.filter(x=>tnIsFav(x.name)):tn.q?o.players.filter(x=>fold(x.name).includes(fold(tn.q))):o.players).slice(0,8);
-    if(!ps.length)card.append(el("div","rec-note",tn.q&&tn.tour!=="fav"?`No player matching "${tn.q}" is left in this draw.`:"None of your favourites are left in this draw."));
-    const top=Math.max(...o.players.map(x=>x.win),1);
-    ps.forEach(x=>{const r=el("div","who-row");const nm=el("span","who-n");if(tnIsFav(x.name))nm.append(el("span","star","★"));nm.append(document.createTextNode(x.name));
-      const bar=el("span","who-bar"),fill=el("i");fill.style.width=Math.max(2,100*x.win/top)+"%";bar.append(fill);
-      r.append(nm,bar,el("span","who-p",(x.win<1?"<1":Math.round(x.win))+"%"));r.title=`Reaches the final ${Math.round(x.final)}% · the semi-finals ${Math.round(x.sf)}%`;card.append(r)});
-    card.append(el("div","who-foot",`Chance of winning the title, from 20,000 play-throughs of the rest of the draw · ${shortDay.format(new Date(o.asof))}`));
-    box.append(card)});
-}
-function D_train(){return (tn.doc&&tn.doc.train)||[]}
-function renderTnRecord(){
-  const body=document.getElementById("tnRecBody"),R=tn.doc?.record;
-  if(!R||!R.all)return;
-  body.replaceChildren();
-  const top=el("div","rec-top"),pctOf=x=>x&&x.n?Math.round(100*x.ok/x.n)+"%":"–";
-  [["All picks",R.all],["ATP",R.atp],["WTA",R.wta],["Challenger + WTA 125",R.chal||R.w125?{n:(R.chal?.n||0)+(R.w125?.n||0),ok:(R.chal?.ok||0)+(R.w125?.ok||0)}:null]].forEach(([l,x])=>{
-    const s=el("div","stat");s.append(el("div","label",l),el("div","v",pctOf(x)),el("div","sub",x&&x.n?`${x.ok} of ${x.n} right`:"none yet"));top.append(s)});
-  body.append(top);
-  const tbl=el("div","tbl rec-bands"),t=el("table"),hd=el("tr");["Pick strength","Picks","Right","Hit rate"].forEach(h=>hd.append(el("th",null,h)));t.append(hd);
-  [["80","80% and up"],["70","70–80%"],["60","60–70%"],["50","50–60%"]].forEach(([k,l])=>{const x=R["band"+k];if(!x)return;const tr=el("tr");[l,x.n,x.ok,pctOf(x)].forEach(v=>tr.append(el("td",null,String(v))));t.append(tr)});
-  tbl.append(t);body.append(tbl);
-  if(R.only_mkt||R.only_elo){const c=el("div","tbl rec-bands"),t2=el("table"),h2=el("tr");["Same picks, one source","Picks","Right","Hit rate"].forEach(x=>h2.append(el("th",null,x)));t2.append(h2);
-    [["Pitch Oracle, all picks",R.all],["Market alone",R.only_mkt],["Ratings alone",R.only_elo]].forEach(([l,x])=>{if(!x)return;const tr=el("tr");[l,x.n,x.ok,pctOf(x)].forEach(v=>tr.append(el("td",null,String(v))));t2.append(tr)});c.append(t2);body.append(c)}
-  {const tr=D_train(),mk=tr.filter(r=>r[1]!=null).length,nm=tr.length-mk,T=tn.doc?.tuning||{};
-   const tuned=Object.entries(T).flatMap(([l,t])=>[t.marketN?`${l.toUpperCase()} market blend retuned on ${t.marketN} picks`:null,t.noMarketN?`${l.toUpperCase()} ratings-only blend retuned on ${t.noMarketN} picks`:null]).filter(Boolean);
-   body.append(el("p","rec-note",tuned.length?tuned.join(" · ")+". Each refresh refits the blend on scored picks, pulled towards the replay's settings so it only moves gently.":`Self-tuning starts once 500 market-priced picks (or 300 without a market) are scored on a tour: ${mk} and ${nm} so far.`))}
-  body.append(el("p","rec-note",`A well-judged model should land near its own numbers: picks made at 70–80% should come good about three times in four. The record started on 3 November 2026.`));
-}
-/* GitHub copy: tennis comes from data/tennis.json, saved into the repo by each tennis refresh */
-const TN_URL=(typeof ON_GH!=="undefined"&&ON_GH)?"data/tennis.json":"https://markbrown3000.github.io/pitch-oracle/data/tennis.json";
-async function loadTennis(){
-  try{const r=await fetch(TN_URL+"?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){tn.doc=await r.json();tn.msg="";try{localStorage.setItem("tnCache",JSON.stringify(tn.doc))}catch(e){}}
-    else tn.msg=r.status===404?"Waiting for the first tennis refresh.":"Couldn't load tennis. Pull down to try again.";
-  }catch(e){try{const c=JSON.parse(localStorage.getItem("tnCache")||"null");if(c){tn.doc=c;tn.msg=""}else tn.msg="Couldn't load tennis (offline?)."}catch(e2){}}
-  if(sport==="tennis")renderTennis();
-  if(sport==="today")tdRender();
-}
-
-
-/* ---------- Darts tab: data/darts.json, built every two hours by tools/darts.py ---------- */
-const DT_URL=(typeof ON_GH!=="undefined"&&ON_GH)?"data/darts.json":"https://markbrown3000.github.io/pitch-oracle/data/darts.json";
-const dt={doc:null,msg:"Loading darts…",strength:"strong"};
-try{const v=localStorage.getItem("dtStrength");if(v)dt.strength=v}catch(e){}
-const dtTier=c=>c>=.7?"strong":c>=.6?"lean":"toss";
-const dtKeep=c=>dt.strength==="all"||(dt.strength==="lean"?c>=.6:c>=.7);
-const dtFmt=m=>m.bo?`Best of ${m.bo} ${m.unit||"legs"}`:"";
-function dtFormEl(f){const s=el("span","dt-form");[...(f||"")].forEach(c=>s.append(el("span",c==="W"?"w":"l",c)));return s}
-function dtCard(m){
-  const c=el("div","dt-m"),pa=m.p,fav=pa>=.5?"a":"b",conf=Math.max(pa,1-pa),t=dtTier(conf);
-  const f=el("div","fmt");const l=el("span",null,[m.time?m.time+" UK":"",m.round,dtFmt(m),m.mkt!=null?`Polymarket ${Math.round(100*(m.p>=.5?m.mkt:1-m.mkt))}%`:""].filter(Boolean).join(" · "));const tg=el("span","dt-tag "+(t==="strong"?"strong":""),t==="strong"?"Strong pick":t==="lean"?"Lean":"Toss-up");f.append(l,tg);c.append(f);
-  [["a",m.a,pa,m.avgA,m.formA],["b",m.b,1-pa,m.avgB,m.formB]].forEach(([sd,nm,p,avg,form])=>{
-    const r=el("div","dt-p"+(sd===fav?" dt-fav":""));r.append(el("span","dt-nm",nm),el("span","dt-pc",Math.round(100*p)+"%"));
-    const bar=el("div","dt-bar"),i=el("i");i.style.width=(100*p).toFixed(1)+"%";bar.append(i);r.append(bar);
-    const st=el("div","dt-st");if(avg)st.append(el("span",null,`Average ${avg.toFixed(1)}`));if(form){const fe=el("span",null,"Form ");fe.append(dtFormEl(form));st.append(fe)}r.append(st);c.append(r)});
-  const acts=el("div","acts"),b=el("button","btn ghost","Log this bet");b.type="button";
-  b.onclick=()=>btPrefill({d:m.date,e:`${m.a} v ${m.b}`,s:`${fav==="a"?m.a:m.b} to win`,o:"",m:"Darts",b:"Bet365",msg:"Filled in from Pitch Oracle's darts pick. Type in the odds Bet365 shows, your stake (or tick Paper bet), then press Add bet.",n:`Pitch Oracle darts pick, ${Math.round(100*conf)}% (${m.event}${m.round?", "+m.round:""})`});
-  acts.append(b);c.append(acts);return c;
-}
-function dtRender(){
-  document.querySelectorAll("#dtStrength button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===dt.strength)));
-  const D=dt.doc,main=document.getElementById("dtMain");main.replaceChildren();
-  const asof=document.getElementById("dtAsof");
-  if(!D){asof.textContent=dt.msg;main.append(el("div","empty","Darts picks appear here after the first update, which runs every two hours."));return}
-  asof.textContent=`Updated ${dayFmt.format(new Date(D.updated))}, ${timeFmt.format(new Date(D.updated))} · ratings from ${D.matches.toLocaleString("en-GB")} matches since ${btDate(D.since)}`;
-  const wb=document.getElementById("dtWho");wb.replaceChildren();const outs=D.outrights||[];document.getElementById("dtWhoWrap").hidden=!outs.length;
-  outs.forEach(o=>{const card=el("div","who-card"),h=el("div","who-h");h.append(el("b",null,o.event.replace(/^20\d\d /,"")),el("span",null,`${o.field} players`));card.append(h);
-    const top=Math.max(...o.players.map(x=>x.win),1);
-    o.players.slice(0,8).forEach(x=>{const r=el("div","who-row"),bar=el("span","who-bar"),fill=el("i");fill.style.width=Math.max(2,100*x.win/top)+"%";bar.append(fill);
-      r.append(el("span","who-n",x.name),bar,el("span","who-p",(x.win<1?"<1":Math.round(x.win))+"%"));r.title=`Reaches the final ${Math.round(x.final)}%`+(x.sf!=null?` · the semi-finals ${Math.round(x.sf)}%`:"");card.append(r)});
-    card.append(el("div","who-foot","Chance of winning the event, from 20,000 play-throughs of the rest of the draw"));wb.append(card)});
-  const up=(D.upcoming||[]).filter(m=>dtKeep(Math.max(m.p,1-m.p)));
-  if(!up.length)main.append(el("div","empty",(D.upcoming||[]).length?`No ${dt.strength==="strong"?"strong":"lean"} picks among the ${(D.upcoming||[]).length} matches drawn so far. Choose "All" above to see every match.`:"No PDC matches have been drawn yet. Each event's matches appear here once the draw is out, usually a few days before."));
-  const groups=[];up.forEach(m=>{const k=m.event+"|"+m.date;let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,event:m.event,date:m.date,ms:[]});g.ms.push(m)});
-  groups.forEach(g=>{const sec=el("section","dt-ev"),h=el("h2",null,g.event.replace(/^20\d\d /,""));h.append(el("small",null,dayFmt.format(new Date(g.date+"T12:00:00Z"))));sec.append(h);
-    const list=el("div","dt-list");g.ms.sort((x,y)=>Math.max(y.p,1-y.p)-Math.max(x.p,1-x.p)).forEach(m=>list.append(dtCard(m)));sec.append(list);main.append(sec)});
-  // record
-  const rec=document.getElementById("dtRec");rec.replaceChildren();const Rc=D.record||{};
-  const tile=(k,x,sub)=>{const t=el("div","stat");t.append(el("div","label",k),el("div","v",x&&x.n?Math.round(100*x.won/x.n)+"%":"–"),el("div","sub",x&&x.n?`${x.won} of ${x.n} right${sub?" · "+sub:""}`:sub||"none settled yet"));rec.append(t)};
-  const lv=Rc.live||{},rp=Rc.replay||{},sum=o=>({n:["strong","lean","toss"].reduce((a,k)=>a+(o[k]?.n||0),0),won:["strong","lean","toss"].reduce((a,k)=>a+(o[k]?.won||0),0)});
-  tile("Live strong picks",lv.strong,"since the tab started");tile("Live, all picks",sum(lv),"");
-  tile("Replay strong picks",rp.strong,Rc.replaySince?"since "+btDate(Rc.replaySince):"");tile("Replay, all picks",sum(rp),"each predicted before it was played");
-  const rb=document.getElementById("dtRecent");rb.replaceChildren();
-  const recent=(D.recent&&D.recent.length?D.recent:D.replayRecent||[]).slice(0,15);
-  if(recent.length){const lab=el("div","label",D.recent&&D.recent.length?"Latest live picks":"Latest results (replay)");lab.style.marginTop="14px";rb.append(lab);
-    recent.forEach(x=>{const r=el("div","rrow"),conf=Math.max(x.p,1-x.p),pick=x.pick||(x.p>=.5?x.a:x.b);r.append(el("div","ko",btDate(x.date).replace(/ \d\d$/,"")));
-      const t=el("div",null);t.append(el("span","sc",`${x.a} ${x.score||"v"} ${x.b}`),el("span","pk",`Picked ${pick} at ${Math.round(100*conf)}% · ${x.event.replace(/^20\d\d /,"")}`));
-      r.append(t,el("span","res "+(x.win?"ok":"no"),x.win?"Right":"Wrong"));rb.append(r)})}
-  // ratings
-  const box=document.getElementById("dtRank");box.replaceChildren();
-  const tb=el("table"),hr=el("tr");["#","Player","Leg win % (stage)","Leg win % (floor)","Average","Form"].forEach(h=>hr.append(el("th",null,h)));const th=el("thead");th.append(hr);tb.append(th);const body=el("tbody");
-  (D.players||[]).slice(0,32).forEach((x,i)=>{const tr=el("tr");tr.append(el("td",null,String(i+1)),el("td",null,x.name),el("td",null,Math.round(100/(1+Math.exp(-x.r)))+"%"),el("td",null,x.rf!=null?Math.round(100/(1+Math.exp(-x.rf)))+"%":"–"),el("td",null,x.avg?x.avg.toFixed(1):"–"));const fd=el("td");fd.append(dtFormEl(x.form));tr.append(fd);body.append(tr)});
-  tb.append(body);box.append(tb);
-}
-async function loadDarts(){
-  try{const r=await fetch(DT_URL+"?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){dt.doc=await r.json();try{localStorage.setItem("dtCache",JSON.stringify(dt.doc))}catch(e){}}
-    else dt.msg=r.status===404?"Waiting for the first darts update.":"Couldn't load darts.";
-  }catch(e){try{const c=JSON.parse(localStorage.getItem("dtCache")||"null");if(c)dt.doc=c;else dt.msg="Couldn't load darts (offline?)."}catch(e2){}}
-  if(sport==="darts")dtRender();
-  if(sport==="today")tdRender();
-}
-document.querySelectorAll("#dtStrength button").forEach(b=>b.onclick=()=>{dt.strength=b.dataset.v;try{localStorage.setItem("dtStrength",dt.strength)}catch(e){}dtRender()});
-
-/* ---------- Snooker tab: data/snooker.json, built every three hours by tools/snooker.py ---------- */
-const SN_URL=(typeof ON_GH!=="undefined"&&ON_GH)?"data/snooker.json":"https://markbrown3000.github.io/pitch-oracle/data/snooker.json";
-const sn={doc:null,msg:"Loading snooker…",strength:"strong"};
-try{const v=localStorage.getItem("snStrength");if(v)sn.strength=v}catch(e){}
-const snTier=c=>c>=.7?"strong":c>=.6?"lean":"toss";
-const snKeep=c=>sn.strength==="all"||(sn.strength==="lean"?c>=.6:c>=.7);
-const snFmt=m=>m.bo?`Best of ${m.bo} ${m.unit||"frames"}`:"";
-function snFormEl(f){const s=el("span","dt-form");[...(f||"")].forEach(c=>s.append(el("span",c==="W"?"w":"l",c)));return s}
-function snCard(m){
-  const c=el("div","dt-m"),pa=m.p,fav=pa>=.5?"a":"b",conf=Math.max(pa,1-pa),t=snTier(conf);
-  const f=el("div","fmt");const l=el("span",null,[m.time?m.time+" UK":"",m.round,snFmt(m),m.mkt!=null?`Polymarket ${Math.round(100*(m.p>=.5?m.mkt:1-m.mkt))}%`:""].filter(Boolean).join(" · "));const tg=el("span","dt-tag "+(t==="strong"?"strong":""),t==="strong"?"Strong pick":t==="lean"?"Lean":"Toss-up");f.append(l,tg);c.append(f);
-  [["a",m.a,pa,m.avgA,m.formA],["b",m.b,1-pa,m.avgB,m.formB]].forEach(([sd,nm,p,avg,form])=>{
-    const r=el("div","dt-p"+(sd===fav?" dt-fav":""));r.append(el("span","dt-nm",nm),el("span","dt-pc",Math.round(100*p)+"%"));
-    const bar=el("div","dt-bar"),i=el("i");i.style.width=(100*p).toFixed(1)+"%";bar.append(i);r.append(bar);
-    const st=el("div","dt-st");if(avg)st.append(el("span",null,`Average ${avg.toFixed(1)}`));if(form){const fe=el("span",null,"Form ");fe.append(snFormEl(form));st.append(fe)}r.append(st);c.append(r)});
-  const acts=el("div","acts"),b=el("button","btn ghost","Log this bet");b.type="button";
-  b.onclick=()=>btPrefill({d:m.date,e:`${m.a} v ${m.b}`,s:`${fav==="a"?m.a:m.b} to win`,o:"",m:"Snooker",b:"Bet365",msg:"Filled in from Pitch Oracle's snooker pick. Type in the odds Bet365 shows, your stake (or tick Paper bet), then press Add bet.",n:`Pitch Oracle snooker pick, ${Math.round(100*conf)}% (${m.event}${m.round?", "+m.round:""})`});
-  acts.append(b);c.append(acts);return c;
-}
-function snRender(){
-  document.querySelectorAll("#snStrength button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===sn.strength)));
-  const D=sn.doc,main=document.getElementById("snMain");main.replaceChildren();
-  const asof=document.getElementById("snAsof");
-  if(!D){asof.textContent=sn.msg;main.append(el("div","empty","Snooker picks appear here after the first update, which runs every three hours."));return}
-  asof.textContent=`Updated ${dayFmt.format(new Date(D.updated))}, ${timeFmt.format(new Date(D.updated))} · ratings from ${D.matches.toLocaleString("en-GB")} matches since ${btDate(D.since)}`;
-  const wb=document.getElementById("snWho");wb.replaceChildren();const outs=D.outrights||[];document.getElementById("snWhoWrap").hidden=!outs.length;
-  outs.forEach(o=>{const card=el("div","who-card"),h=el("div","who-h");h.append(el("b",null,o.event.replace(/^20\d\d /,"")),el("span",null,`${o.field} players`));card.append(h);
-    const top=Math.max(...o.players.map(x=>x.win),1);
-    o.players.slice(0,8).forEach(x=>{const r=el("div","who-row"),bar=el("span","who-bar"),fill=el("i");fill.style.width=Math.max(2,100*x.win/top)+"%";bar.append(fill);
-      r.append(el("span","who-n",x.name),bar,el("span","who-p",(x.win<1?"<1":Math.round(x.win))+"%"));r.title=`Reaches the final ${Math.round(x.final)}%`+(x.sf!=null?` · the semi-finals ${Math.round(x.sf)}%`:"");card.append(r)});
-    card.append(el("div","who-foot","Chance of winning the event, from 20,000 play-throughs of the rest of the draw"));wb.append(card)});
-  const up=(D.upcoming||[]).filter(m=>snKeep(Math.max(m.p,1-m.p)));
-  if(!up.length)main.append(el("div","empty",(D.upcoming||[]).length?`No ${sn.strength==="strong"?"strong":"lean"} picks among the ${(D.upcoming||[]).length} matches drawn so far. Choose "All" above to see every match.`:"No snooker matches have been drawn yet. Each event's matches appear here once the draw is out, usually a few days before."));
-  const groups=[];up.forEach(m=>{const k=m.event+"|"+m.date;let g=groups.find(x=>x.k===k);if(!g)groups.push(g={k,event:m.event,date:m.date,ms:[]});g.ms.push(m)});
-  groups.forEach(g=>{const sec=el("section","dt-ev"),h=el("h2",null,g.event.replace(/^20\d\d /,""));h.append(el("small",null,dayFmt.format(new Date(g.date+"T12:00:00Z"))));sec.append(h);
-    const list=el("div","dt-list");g.ms.sort((x,y)=>Math.max(y.p,1-y.p)-Math.max(x.p,1-x.p)).forEach(m=>list.append(snCard(m)));sec.append(list);main.append(sec)});
-  // record
-  const rec=document.getElementById("snRec");rec.replaceChildren();const Rc=D.record||{};
-  const tile=(k,x,sub)=>{const t=el("div","stat");t.append(el("div","label",k),el("div","v",x&&x.n?Math.round(100*x.won/x.n)+"%":"–"),el("div","sub",x&&x.n?`${x.won} of ${x.n} right${sub?" · "+sub:""}`:sub||"none settled yet"));rec.append(t)};
-  const lv=Rc.live||{},rp=Rc.replay||{},sum=o=>({n:["strong","lean","toss"].reduce((a,k)=>a+(o[k]?.n||0),0),won:["strong","lean","toss"].reduce((a,k)=>a+(o[k]?.won||0),0)});
-  tile("Live strong picks",lv.strong,"since the tab started");tile("Live, all picks",sum(lv),"");
-  tile("Replay strong picks",rp.strong,Rc.replaySince?"since "+btDate(Rc.replaySince):"");tile("Replay, all picks",sum(rp),"each predicted before it was played");
-  const rb=document.getElementById("snRecent");rb.replaceChildren();
-  const recent=(D.recent&&D.recent.length?D.recent:D.replayRecent||[]).slice(0,15);
-  if(recent.length){const lab=el("div","label",D.recent&&D.recent.length?"Latest live picks":"Latest results (replay)");lab.style.marginTop="14px";rb.append(lab);
-    recent.forEach(x=>{const r=el("div","rrow"),conf=Math.max(x.p,1-x.p),pick=x.pick||(x.p>=.5?x.a:x.b);r.append(el("div","ko",btDate(x.date).replace(/ \d\d$/,"")));
-      const t=el("div",null);t.append(el("span","sc",`${x.a} ${x.score||"v"} ${x.b}`),el("span","pk",`Picked ${pick} at ${Math.round(100*conf)}% · ${x.event.replace(/^20\d\d /,"")}`));
-      r.append(t,el("span","res "+(x.win?"ok":"no"),x.win?"Right":"Wrong"));rb.append(r)})}
-  // ratings
-  const box=document.getElementById("snRank");box.replaceChildren();
-  const tb=el("table"),hr=el("tr");["#","Player","Frame win %","Form"].forEach(h=>hr.append(el("th",null,h)));const th=el("thead");th.append(hr);tb.append(th);const body=el("tbody");
-  (D.players||[]).slice(0,32).forEach((x,i)=>{const tr=el("tr");tr.append(el("td",null,String(i+1)),el("td",null,x.name),el("td",null,Math.round(100/(1+Math.exp(-x.r)))+"%"));const fd=el("td");fd.append(snFormEl(x.form));tr.append(fd);body.append(tr)});
-  tb.append(body);box.append(tb);
-}
-async function loadSnooker(){
-  try{const r=await fetch(SN_URL+"?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){sn.doc=await r.json();{const fx=x=>{if(x&&x.event)x.event=x.event.replace(/ \((snooker|ranking)\)$/,"")};["upcoming","outrights","recent","replayRecent"].forEach(k=>(sn.doc[k]||[]).forEach(fx))}try{localStorage.setItem("snCache",JSON.stringify(sn.doc))}catch(e){}}
-    else sn.msg=r.status===404?"Waiting for the first snooker update.":"Couldn't load snooker.";
-  }catch(e){try{const c=JSON.parse(localStorage.getItem("snCache")||"null");if(c)sn.doc=c;else sn.msg="Couldn't load snooker (offline?)."}catch(e2){}}
-  if(sport==="snooker")snRender();
-  if(sport==="today")tdRender();
-}
-document.querySelectorAll("#snStrength button").forEach(b=>b.onclick=()=>{sn.strength=b.dataset.v;try{localStorage.setItem("snStrength",sn.strength)}catch(e){}snRender()});
-
-/* ---------- US sports: data/us.json, built every two hours by tools/us_sports.py ---------- */
-const US_URL=(typeof ON_GH!=="undefined"&&ON_GH)?"data/us.json":"https://markbrown3000.github.io/pitch-oracle/data/us.json";
-const us={doc:null,msg:"Loading US sports…",lg:"nhl",strength:"strong"};
-try{const v=JSON.parse(localStorage.getItem("usView")||"null");if(v){us.lg=v.lg||us.lg;us.strength=v.strength||us.strength}}catch(e){}
-const usSave=()=>{try{localStorage.setItem("usView",JSON.stringify({lg:us.lg,strength:us.strength}))}catch(e){}};
-const usKeep=c=>us.strength==="all"||(us.strength==="lean"?c>=.6:c>=.7);
-function usRender(){
-  document.querySelectorAll("#usLg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===us.lg)));
-  document.querySelectorAll("#usStrength button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===us.strength)));
-  const main=document.getElementById("usMain");main.replaceChildren();const D=us.doc,L=D&&D.leagues&&D.leagues[us.lg];
-  document.getElementById("usAsof").textContent=D?`Updated ${dayFmt.format(new Date(D.updated))}, ${timeFmt.format(new Date(D.updated))}`+(L?` · ratings from ${L.games} ${L.name} games this season`:""):us.msg;
-  if(!L){main.append(el("div","empty","US picks appear here after the first update."));return}
-  const up=(L.upcoming||[]).filter(g=>Date.parse(g.start)>Date.now()-3*3600e3&&usKeep(Math.max(g.p,1-g.p)));
-  if(!up.length)main.append(el("div","empty",(L.upcoming||[]).length?`No ${us.strength==="strong"?"strong":"lean"} picks in the next few days. Choose "All" above to see every game.`:`No ${L.name} games in the next few days.`));
-  const byDay=new Map();up.forEach(g=>{const k=keyFmt.format(new Date(g.start));if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(g)});
-  byDay.forEach((gs,k)=>{const sec=el("section","dt-ev"),h=el("h2",null,dayFmt.format(new Date(k+"T12:00:00Z")));h.append(el("small",null,`${gs.length} game${gs.length===1?"":"s"}`));sec.append(h);const list=el("div","dt-list");
-    gs.forEach(g=>{const c=el("div","dt-m"),hm=g.p>=.5,conf=Math.max(g.p,1-g.p),t=conf>=.7?"strong":conf>=.6?"lean":"toss";
-      const f=el("div","fmt");f.append(el("span",null,`${hmFmt(new Date(g.start))} UK`+(g.kalshi!=null?` · Kalshi ${Math.round(100*g.kalshi)}% home`:"")),el("span","dt-tag "+(t==="strong"?"strong":""),t==="strong"?"Strong pick":t==="lean"?"Lean":"Toss-up"));c.append(f);
-      [["a",g.away,1-g.p,g.dk&&g.dk.a,"away"],["h",g.home,g.p,g.dk&&g.dk.h,"home"]].forEach(([sd,nm,p,o,lab])=>{const r=el("div","dt-p"+((sd==="h")===hm?" dt-fav":""));r.append(el("span","dt-nm",nm),el("span","dt-pc",Math.round(100*p)+"%"));
-        const bar=el("div","dt-bar"),i=el("i");i.style.width=(100*p).toFixed(1)+"%";bar.append(i);r.append(bar);const st=el("div","dt-st");st.append(el("span",null,lab+(o?` · DraftKings ${dec2(o)}`:"")));r.append(st);c.append(r)});
-      const acts=el("div","acts"),b=el("button","btn ghost","Log this bet");b.type="button";const o=g.dk&&g.dk[hm?"h":"a"];
-      b.onclick=()=>btPrefill({d:keyFmt.format(new Date(g.start)),e:`${g.away} at ${g.home}`,s:`${hm?g.home:g.away} to win`,o:o?dec2(o):"",m:L.name,b:"Bet365",msg:`Filled in from Pitch Oracle's ${L.name} pick. Type in the odds your bookmaker shows (DraftKings had ${o?dec2(o):"no price"}), your stake (or tick Paper bet), then press Add bet.`,n:`Pitch Oracle ${L.name} pick, ${Math.round(100*conf)}%`});
-      acts.append(b);c.append(acts);list.append(c)});sec.append(list);main.append(sec)});
-  // live record and Auto bet total: picks saved before the start, settled from the scores
-  const rec=document.getElementById("usRec");rec.replaceChildren();const lv=(L.record&&L.record.live)||{};
-  const tile=(k,v,sub,c)=>{const t=el("div","stat"),vv=el("div","v",v);if(c)vv.classList.add(c);t.append(el("div","label",k),vv);if(sub)t.append(el("div","sub",sub));rec.append(t)};
-  const pc=x=>x&&x.n?Math.round(100*x.won/x.n)+"%":"–",sub=x=>x&&x.n?`${x.won} of ${x.n} right`:"none settled yet";
-  tile("Strong picks",pc(lv.strong),sub(lv.strong));tile("Lean picks",pc(lv.lean),sub(lv.lean));
-  const bets=(L.recent||[]).filter(x=>x.c>=.7&&x.o>1).sort((a,b)=>a.start.localeCompare(b.start));let run=0;bets.forEach(x=>{run+=x.win?at.stake*(x.o-1):-at.stake});
-  const T=document.getElementById("usTotal");T.replaceChildren();
-  if(!bets.length)T.append(el("div","empty","The running total starts once the first strong picks saved here have been played."));
-  else T.append(el("div","big "+(run>0?"bt-pos":run<0?"bt-neg":""),btSG(run)),el("div","of",`from ${bets.length} strong pick${bets.length===1?"":"s"} at ${btG(at.stake)} each (stake from the Auto bet tab)`));
-  const rb=document.getElementById("usRecent");rb.replaceChildren();const recent=(L.recent||[]).slice(0,12);
-  if(recent.length){const lab=el("div","label","Latest settled picks");lab.style.marginTop="14px";rb.append(lab);
-    recent.forEach(x=>{const r=el("div","rrow");r.append(el("div","ko",shortDay.format(new Date(x.start)).replace(/^\w+ /,"")));const t=el("div",null);t.append(el("span","sc",`${x.away} at ${x.home} ${x.score||""}`),el("span","pk",`Picked ${x.pick} at ${Math.round(100*x.c)}%`+(x.o?` · DraftKings ${dec2(x.o)}`:"")));r.append(t,el("span","res "+(x.win?"ok":"no"),x.win?"Right":"Wrong"));rb.append(r)})}
-  const box=document.getElementById("usRank");box.replaceChildren();const tb=el("table"),hr=el("tr");["#","Team","Win % v average team"].forEach(h=>hr.append(el("th",null,h)));const th=el("thead");th.append(hr);tb.append(th);const body=el("tbody");
-  (L.ratings||[]).slice(0,12).forEach((x,i)=>{const tr=el("tr");tr.append(el("td",null,String(i+1)),el("td",null,x.team),el("td",null,Math.round(100/(1+Math.exp(-x.r)))+"%"));body.append(tr)});tb.append(body);box.append(tb);
-}
-async function loadUS(){
-  try{const r=await fetch(US_URL+"?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){us.doc=await r.json();try{localStorage.setItem("usCache",JSON.stringify(us.doc))}catch(e){}}else us.msg=r.status===404?"Waiting for the first US sports update.":"Couldn't load US sports.";
-  }catch(e){try{const c=JSON.parse(localStorage.getItem("usCache")||"null");if(c)us.doc=c;else us.msg="Couldn't load US sports (offline?)."}catch(e2){}}
-  if(sport==="us")usRender();
-  if(sport==="today")tdRender();
-}
-document.querySelectorAll("#usLg button").forEach(b=>b.onclick=()=>{us.lg=b.dataset.v;usSave();usRender()});
-document.querySelectorAll("#usStrength button").forEach(b=>b.onclick=()=>{us.strength=b.dataset.v;usSave();usRender()});
-
-/* ---------- Today: the strongest picks across every sport, and last weekend in numbers ---------- */
+/* ---------- Today: the strongest football picks, and last weekend in numbers ---------- */
 const td={day:0};
 function tdRender(){
   document.querySelectorAll("#tdDay button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===td.day)));
@@ -2271,17 +1752,9 @@ function tdRender(){
       const p=predict(h,a,f.feed,f.odds,f.ou),m={f,lg:L,h,a,p};
       if(p.pick!=="X"&&p.conf>=.6){const o=b365For(m);rows.push({sport:"Football",t:f.start,conf:p.conf,what:(p.pick==="H"?h.team:a.team)+" to win",sub:`${h.team} v ${a.team} · ${L.short||L.name}`+(o?` · Bet365 ${dec2(o)}`:""),go:"football"})}
       const gp=goalsPick(p);if(gp&&gp.c>=.65){const o=f.b365ou&&f.b365ou[gp.k];rows.push({sport:"Goals",t:f.start,conf:gp.c,what:gp.name,sub:`${h.team} v ${a.team} · ${L.short||L.name}`+(o?` · Bet365 ${dec2(o)}`:""),go:"football"})}}}
-  // tennis: strong picks
-  if(tn.doc)for(const [id,x] of Object.entries(tn.doc.picks||{})){if(x.res!=null||x.pa==null||!x.start||keyFmt.format(new Date(x.start))!==day||Date.parse(x.start)<now)continue;
-    const fv=tnFav(x);if(fv.conf>=70)rows.push({sport:"Tennis",t:x.start,conf:fv.conf/100,what:fv.name+" to win",sub:`v ${fv.side==="A"?x.b:x.a}`+(x.n?` · ${x.n}`:""),go:"tennis"})}
-  // darts and snooker: strong picks (no start times unless the order of play is out)
-  [["Darts",dt,"darts"],["Snooker",sn,"snooker"]].forEach(([nm,o,go])=>{for(const m of (o.doc&&o.doc.upcoming)||[]){if(m.date!==day)continue;const c=Math.max(m.p,1-m.p);if(c<.7)continue;
-    rows.push({sport:nm,t:m.time?`${m.date}T${m.time}:00`:null,tl:m.time||null,conf:c,what:(m.p>=.5?m.a:m.b)+" to win",sub:`v ${m.p>=.5?m.b:m.a} · ${m.event.replace(/^20\d\d /,"").replace(/ \((snooker|ranking)\)$/,"")}${m.round?", "+m.round:""}`,go})}});
-  if(us.doc)for(const [lg,L] of Object.entries(us.doc.leagues||{}))for(const g of L.upcoming||[]){if(keyFmt.format(new Date(g.start))!==day||Date.parse(g.start)<now)continue;const c=Math.max(g.p,1-g.p);if(c<.7)continue;const hm=g.p>=.5;const o=g.dk&&g.dk[hm?"h":"a"];
-    rows.push({sport:L.name,t:g.start,conf:c,what:(hm?g.home:g.away)+" to win",sub:`${hm?"v "+g.away:"at "+g.home}`+(o?` · DraftKings ${dec2(o)}`:""),go:"us"})}
   rows.sort((x,y)=>(x.t?0:1)-(y.t?0:1)||String(x.t).localeCompare(String(y.t))||y.conf-x.conf);
   const list=document.getElementById("tdList");list.replaceChildren();
-  if(!rows.length)list.append(el("div","empty",`No strong picks ${td.day?"tomorrow":"left today"} yet. Football and tennis fill in as fixtures and prices arrive; darts and snooker once their draws are out.`));
+  if(!rows.length)list.append(el("div","empty",`No strong picks ${td.day?"tomorrow":"left today"} yet. They fill in as fixtures and prices arrive.`));
   rows.slice(0,40).forEach(x=>{const r=el("button","at-row wait");r.type="button";r.style.textAlign="left";r.style.font="inherit";r.style.color="inherit";r.style.cursor="pointer";
     r.append(el("div","who",x.what));const pc=el("div","pl",Math.round(100*x.conf)+"%");const tm=el("div","run");tm.append(el("small",null,x.sport),document.createTextNode(x.tl||(x.t?hmFmt(new Date(x.t)):"–")));
     r.append(pc,tm,el("div","meta",x.sub));r.onclick=()=>setSport(x.go);list.append(r)});
@@ -2303,10 +1776,6 @@ function tdRecap(){
   tile("6-fold accas",aw.length?`${aw.filter(a=>a.win).length} of ${aw.length} won`:"–",aw.length?btSG(apl):"none settled",cls(apl));
   const mine=(bt.bets||[]).filter(b=>!b.example&&!b.paper&&inW(b.date)&&b.result!=="pending"),mpl=mine.reduce((a,b)=>a+btProfit(b),0);
   tile("Your bets",mine.length?btSG(mpl):"–",mine.length?`${mine.length} settled real bet${mine.length===1?"":"s"}`:"none logged",cls(mpl));
-  const oth=[];
-  if(tn.doc)Object.values(tn.doc.picks||{}).forEach(x=>{if(x.res!=null&&x.start&&inW(keyFmt.format(new Date(x.start))))oth.push(!!x.ok)});
-  [dt,sn].forEach(o=>((o.doc&&o.doc.recent)||[]).forEach(x=>{if(inW(x.date))oth.push(!!x.win)}));
-  tile("Tennis, darts, snooker",oth.length?`${oth.filter(Boolean).length} of ${oth.length}`:"–",oth.length?"picks right":"none settled");
   document.getElementById("tdRecapNote").textContent="Weekend results arrive by Monday morning. Football counts live strong picks only; your bets count real (not paper) bets.";
 }
 document.querySelectorAll("#tdDay button").forEach(b=>b.onclick=()=>{td.day=+b.dataset.v;tdRender()});
@@ -2738,9 +2207,9 @@ state.f.strength="strong";   // each visit starts on Strong only
 ["dFrom","dTo","tFrom","tTo"].forEach(k=>document.getElementById(k).addEventListener("change",e=>{state.f[k]=e.target.value;if(k==="dFrom"&&state.f.dTo&&state.f.dTo<state.f.dFrom)state.f.dTo=state.f.dFrom;saveF();render()}));
 document.getElementById("clearF").onclick=()=>{state.f={dFrom:"",dTo:"",tFrom:"",tTo:"",strength:"strong"};state.q="";state.askStrength=null;saveF();render()};
 document.getElementById("teamQ").addEventListener("input",e=>{state.q=e.target.value;state.open=null;render()});
-render();renderNext();setupRefresh();renderSport();loadTennis();loadDarts();loadSnooker();loadUS();setTimeout(loadLive,1500);
+render();renderNext();setupRefresh();renderSport();setTimeout(loadLive,1500);
 if(typeof ON_GH!=="undefined"&&ON_GH&&"serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}   // works offline and can be added to the home screen
 loadData(false);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){loadData(false);loadRota();loadTennis();loadDarts();loadSnooker();loadUS();loadLive()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){loadData(false);loadRota();loadLive()}});
 </script>
 </body></html>

@@ -8,7 +8,7 @@ def get(url):
 def ts(s): return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
 problems = []
 # 1. each scheduled workflow: last run recent and successful (hours = longest normal gap plus slack)
-WF = {"Update football data": 5, "Update live football odds": 4, "Update darts data": 4, "Update snooker data": 5, "Update US sports data": 4, "Update tennis data": 3}
+WF = {"Update football data": 5, "Update live football odds": 4}
 runs = get(f"https://api.github.com/repos/{REPO}/actions/runs?per_page=100").get("workflow_runs", [])
 for name, hours in WF.items():
     rs = [r for r in runs if r["name"] == name and r["status"] == "completed"]
@@ -25,7 +25,7 @@ for name, hours in WF.items():
 def updated(path, field="updated"):
     try: return ts(json.load(open(path))[field])
     except Exception: return None
-for path, hours, label in [("data/darts.json", 6, "Darts"), ("data/snooker.json", 8, "Snooker"), ("data/us.json", 6, "US sports"), ("data/live_odds.json", 6, "Live football odds"), ("data/tennis.json", 6, "Tennis"), ("data/fd_rows.json", 8, "Football results file")]:
+for path, hours, label in [("data/live_odds.json", 6, "Live football odds"), ("data/fd_rows.json", 8, "Football results file")]:
     t = updated(path, "made" if path.endswith("fd_rows.json") else "updated")
     if t is None: problems.append(f"{label}: {path} missing or unreadable")
     elif (now - t).total_seconds() / 3600 > hours: problems.append(f"{label}: data last refreshed {(now - t).total_seconds() / 3600:.0f} hours ago")
