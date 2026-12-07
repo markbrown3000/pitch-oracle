@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pitch Oracle">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1613">
+<meta name="theme-color" content="#1d2a44">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,26 +17,29 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Pitch Oracle: Match Predictor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
 <style>
 html,body{margin:0}body{font:14px system-ui,-apple-system,"Segoe UI",sans-serif}[hidden]{display:none!important}img{max-width:100%}
-/* Layout: a matchday coupon. Sticky league switcher, "banker" strip, then fixtures by day as 1X2 rows that open into a match card. */
+/* Look: a football pools coupon. Cream paper, navy ink, pillar-box red for picks; dark mode is a "carbon copy" (navy paper, cream ink). */
 :root{
-  --bg:#f3f5f2; --panel:#ffffff; --ink:#14201b; --muted:#5d6b64; --line:#d9dfdb;
-  --home:#1d6b4a; --draw:#9aa59f; --away:#3b4f9c; --accent:#d9861a; --accent-ink:#5a3300;
-  --chip:#e8ede9; --shadow:0 1px 2px rgba(20,32,27,.06); --warn:#a35c00; --warn-bg:#fbefdc; --good:#1d6b4a; --bad:#b23b3b;
-  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --bg:#f3ecd9; --panel:#fbf7ea; --ink:#1d2a44; --muted:#545c70; --line:#c9bfa5; --rule:#1d2a44;
+  --home:#1d2a44; --draw:#8f8772; --away:#a8500c; --accent:#c8102e; --accent-ink:#9e0c24;
+  --chip:#ebe2cb; --shadow:none; --warn:#8a5200; --warn-bg:#f7e3bd; --good:#1f6b3a; --bad:#b00d28;
+  --box-bg:#1d2a44; --box-ink:#f3ecd9; --box-pos:#ffd166; --box-neg:#ffa3a3;
+  --display:"Oswald","Arial Narrow",Impact,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"Courier Prime","Courier New",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1613; --panel:#16201c; --ink:#e7eee9; --muted:#93a29a; --line:#26332d;
-  --home:#3fb27f; --draw:#6c7a73; --away:#7d93e8; --accent:#f0a540; --accent-ink:#ffd9a3;
-  --chip:#1e2a25; --shadow:none; --warn:#f0b35c; --warn-bg:#33270f; --good:#3fb27f; --bad:#ef7b7b; color-scheme:dark}}
+  --bg:#141c2e; --panel:#1b2540; --ink:#f3ecd9; --muted:#b3ad98; --line:#3a4663; --rule:#d9d0b8;
+  --home:#c9d4f2; --draw:#857f6c; --away:#f0a15a; --accent:#e0283c; --accent-ink:#ff8a95;
+  --chip:#232f4d; --shadow:none; --warn:#f0b35c; --warn-bg:#33270f; --good:#6fd18f; --bad:#ff7a7a;
+  --box-bg:#f3ecd9; --box-ink:#1d2a44; --box-pos:#1f6b3a; --box-neg:#b00d28; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1613; --panel:#16201c; --ink:#e7eee9; --muted:#93a29a; --line:#26332d;
-  --home:#3fb27f; --draw:#6c7a73; --away:#7d93e8; --accent:#f0a540; --accent-ink:#ffd9a3;
-  --chip:#1e2a25; --shadow:none; --warn:#f0b35c; --warn-bg:#33270f; --good:#3fb27f; --bad:#ef7b7b; color-scheme:dark}
+  --bg:#141c2e; --panel:#1b2540; --ink:#f3ecd9; --muted:#b3ad98; --line:#3a4663; --rule:#d9d0b8;
+  --home:#c9d4f2; --draw:#857f6c; --away:#f0a15a; --accent:#e0283c; --accent-ink:#ff8a95;
+  --chip:#232f4d; --shadow:none; --warn:#f0b35c; --warn-bg:#33270f; --good:#6fd18f; --bad:#ff7a7a;
+  --box-bg:#f3ecd9; --box-ink:#1d2a44; --box-pos:#1f6b3a; --box-neg:#b00d28; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -274,6 +277,60 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 @media (max-width:520px){.sport button{font-size:15px;padding:9px 10px;letter-spacing:.03em}}
 .at-row .run{color:var(--muted);font-size:13px;min-width:64px}
 .at-row .run small{display:block;font:600 9.5px var(--body);letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- Pools coupon look (overrides) ---------- */
+.wrap *{border-radius:0!important}
+h1,.rota-name{font-family:var(--display);font-weight:700;letter-spacing:.02em}
+h1 span{color:var(--accent)}
+.list,.filters,.banker,.bt-panel,.ac-card,.at-row,.bt-slip,.rota,.tbl,.results details,.who-card,.empty{border:2px solid var(--rule);box-shadow:none}
+.ac-card,.at-row,.bt-slip{border-left-width:6px}
+.rota{border-left:6px solid var(--accent)}
+.empty{border-style:dashed}
+.m{border-top:1px dashed var(--rule)}
+.rrow{border-top:1px dashed var(--line)}
+.tbl th,.tbl td{border-top:1px dashed var(--line)}
+.sport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;padding:0;gap:0;border:2px solid var(--rule);background:var(--panel)}
+.sport button{font:600 16px/1 var(--display);letter-spacing:.06em;padding:13px 4px;border-left:2px solid var(--rule)!important;color:var(--ink)}
+.sport button:first-child{border-left:0!important}
+.sport button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media (max-width:520px){.sport button{font-size:14px;padding:12px 2px;letter-spacing:.03em}}
+.tabs{border-bottom:2px solid var(--rule)}
+.tabs button{font:600 13px/1 var(--display);letter-spacing:.06em;border:1.5px solid var(--rule);background:transparent}
+.tabs button[aria-pressed="true"]{background:var(--rule);color:var(--bg);border-color:var(--rule)}
+.chips button,.seg button{border:1.5px solid var(--rule);font-family:var(--display);font-weight:500;letter-spacing:.04em}
+.chips button[aria-pressed="true"]{background:var(--rule);color:var(--bg)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{background:var(--accent);border:2px solid var(--accent);color:#fff;font-family:var(--display);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.btn.ghost{background:transparent;border:2px solid var(--rule);color:var(--ink)}
+.btn.fav{background:transparent;border:2px solid var(--rule);color:var(--ink)}
+.btn.fav.on{border-color:var(--accent);color:var(--accent-ink)}
+.filters input,.bt-form input,.bt-form select,.bt-limit input{border:1.5px solid var(--rule);background:var(--panel)}
+.label,.bt-f label{font-family:var(--display);font-weight:500;letter-spacing:.12em;font-size:12px}
+.day h2{font-weight:700;border-bottom:2px solid var(--rule);padding-bottom:4px}
+.stat{background:transparent;border:1.5px solid var(--rule)}
+.stat .v{font-family:var(--display);font-weight:700;font-size:22px}
+.banker{border-top-width:6px;border-top-color:var(--accent)}
+.banker .pct{font-family:var(--display);font-weight:700;color:var(--accent)}
+.at-total{background:var(--box-bg);color:var(--box-ink);padding:14px 16px;justify-content:space-between}
+.at-total .big{font-family:var(--display);font-weight:700}
+.at-total .of{color:var(--box-ink);opacity:.85}
+.at-total .bt-pos{color:var(--box-pos)}.at-total .bt-neg{color:var(--box-neg)}
+.ac-legs li{border-top:1px dashed var(--line);padding-top:4px}
+.ac-legs .mk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1.5px solid var(--rule);font-size:13px;line-height:1}
+.ac-legs .mk.y{color:var(--accent)}.ac-legs .mk.n{color:var(--muted)}
+.rrow .res{font-family:var(--display);font-weight:600}
+.rrow .res.ok{background:var(--accent);color:#fff}
+.bt-tag{border:1px solid currentColor;background:transparent}
+/* the 1 X 2 boxes on each fixture */
+.cp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cp-h{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font:600 10.5px/1 var(--display);letter-spacing:.1em;color:var(--muted);text-align:center;margin-bottom:3px}
+.cp span{display:flex;align-items:center;justify-content:center;height:30px;border:1.5px solid var(--rule);font:700 14px/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.cp span.pk{border:2.5px solid var(--accent);color:var(--accent-ink)}
+.cp span.pk.strong{background:var(--accent);color:#fff}
+.pick{font-family:var(--display);font-weight:700;border-width:2px}
+.pick.H,.pick.A,.pick.strong,.pick.strong.A{color:var(--accent-ink)}
+.pick.strong{background:var(--accent)}.pick.strong *{color:#fff}
+.pick.X{color:var(--muted)}
 </style>
 </head><body>
 
@@ -1003,10 +1060,10 @@ function matchEl(m){
   [[h,"H"],[a,"A"]].forEach(([t,s])=>{const d=el("div",p.pick===s?"fav":null);if(isFavTeam(t.lgCode||lg.code,t.abbr))d.append(el("span","star","★"));if(teamHit(t)){d.append(el("mark",null,t.team))}else d.append(document.createTextNode(t.team));d.append(el("span","pos",m.cup?(t.lgShort||""):ordinal(t.pos)));teams.append(d)});
   if(m.cup)teams.append(el("div","meta",p.through!=null?`${f.round?f.round+" · ":""}through: ${p.through>=.5?h.team:a.team} ${pct(Math.max(p.through,1-p.through))}`:`${f.round?f.round+" · ":""}${p.top[0].s} · BTTS ${pct(p.btts)}`));
   else{const gp=goalsPick(p);teams.append(el("div","meta",`${p.top[0].s} · 3+ goals ${pct(p.o25)} · BTTS ${pct(p.btts)}`+(b365For(m)?` · Bet365 ${dec2(b365For(m))}`:"")+(gp?` · Goals pick: ${gp.k==="o"?"Over":"Under"} 2.5 ${pct(gp.c)}`:"")))}
-  const probs=el("div","probs"); const bar=el("div","bar");
-  [["h",p.H],["d",p.D],["a",p.A]].forEach(([c,v])=>{const s=el("span",c,v>=.12?pct(v):"");s.style.width=(v*100)+"%";bar.append(s)});
-  const lgd=el("div","bar-legend"); lgd.append(el("span",null,"Home"),el("span",null,"Draw"),el("span",null,"Away"));
-  probs.append(bar,lgd);
+  // pools-coupon boxes: 1 = home, X = draw, 2 = away; the pick's box is ringed, and filled when it's a strong pick
+  const probs=el("div","probs"),hd=el("div","cp-h"),bx=el("div","cp");
+  [["1","H",p.H],["X","X",p.D],["2","A",p.A]].forEach(([lab,c,v])=>{hd.append(el("span",null,lab));const b=el("span",p.pick===c?"pk"+(L.strong?" strong":""):null,String(Math.round(v*100)));b.setAttribute("aria-label",`${c==="H"?"Home":c==="A"?"Away":"Draw"} ${pct(v)}`);bx.append(b)});
+  probs.append(hd,bx);
   const pick=el("div","pick "+p.pick+(L.strong?" strong":"")); pick.append(el("span",null,L.code),el("small",null,L.word));
   pick.title=L.name;
   row.append(ko,teams,probs,pick);
