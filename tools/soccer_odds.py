@@ -1,5 +1,7 @@
 # Fresh football prices for the GitHub page: DraftKings' home/draw/away odds from ESPN's public scoreboards,
 # for the next few days, saved to data/live_odds.json every two hours. The page matches them to its own fixtures.
+# Also saves final scores from the last few days to data/live_results.json, so the page can settle picks within a couple of
+# hours of full time instead of waiting for football-data.co.uk (whose results take over as the record when they arrive).
 # Also keeps data/live_odds_log.json: each match's first-seen and last pre-kick-off prices, to measure later
 # whether fresher prices make better picks.
 import json, os, time, datetime, urllib.request
@@ -14,6 +16,7 @@ SLUGS = {"epl": "eng.1", "championship": "eng.2", "league_one": "eng.3", "league
          "sweden": "swe.1", "finland": "fin.1", "ireland": "irl.1", "brazil": "bra.1", "argentina": "arg.1", "mexico": "mex.1",
          "mls": "usa.1", "japan": "jpn.1", "china": "chn.1"}
 DAYS = 8
+BACK = 3          # days of finished matches to collect
 
 def get(url):
     for t in range(3):
@@ -32,16 +35,25 @@ def dec(a):
 
 def main():
     now = datetime.datetime.now(datetime.timezone.utc); today = now.date()
-    out = []; counts = {}
+    out = []; counts = {}; finals = []
     for code, slug in SLUGS.items():
         n = priced = 0
-        for k in range(DAYS):
+        for k in range(-BACK, DAYS):
             d = today + datetime.timedelta(days=k)
             js = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={d.strftime('%Y%m%d')}")
             time.sleep(0.25)
             for e in (js or {}).get("events", []):
                 try:
                     c = e["competitions"][0]; st = e["status"]["type"]
+                    if st.get("state") == "post":
+                        # only matches that went the full 90 minutes and finished normally (not postponed or abandoned)
+                        if st.get("completed") and st.get("name") == "STATUS_FULL_TIME":
+                            side = {t["homeAway"]: t for t in c["competitors"]}
+                            hs, as_ = side["home"].get("score"), side["away"].get("score")
+                            if hs not in (None, "") and as_ not in (None, ""):
+                                finals.append({"lg": code, "id": e["id"], "start": e["date"], "home": side["home"]["team"]["displayName"], "away": side["away"]["team"]["displayName"],
+                                               "homeShort": side["home"]["team"].get("shortDisplayName"), "awayShort": side["away"]["team"].get("shortDisplayName"), "hs": int(hs), "as": int(as_)})
+                        continue
                     if st.get("state") != "pre": continue
                     side = {t["homeAway"]: t for t in c["competitors"]}
                     row = {"lg": code, "id": e["id"], "start": e["date"], "home": side["home"]["team"]["displayName"], "away": side["away"]["team"]["displayName"],
@@ -72,6 +84,14 @@ def main():
         teams["_at"] = today.isoformat()
         json.dump(teams, open("data/espn_teams.json", "w"), ensure_ascii=False)
     json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "matches": out}, open("data/live_odds.json", "w"), separators=(",", ":"))
+    # finished matches: merge with what's already saved, keep 10 days
+    try: old = {r["lg"] + ":" + r["id"]: r for r in json.load(open("data/live_results.json"))["results"]}
+    except Exception: old = {}
+    for r in finals: old[r["lg"] + ":" + r["id"]] = r
+    keep = (now - datetime.timedelta(days=10)).strftime("%Y-%m-%d")
+    res = sorted((r for r in old.values() if r["start"][:10] >= keep), key=lambda r: r["start"])
+    json.dump({"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "results": res}, open("data/live_results.json", "w"), separators=(",", ":"), ensure_ascii=False)
+    print("finished matches saved:", len(finals), "new this run,", len(res), "kept")
     # log: first price seen and latest price before kick-off, for the fresh-v-stale check
     try: log = json.load(open("data/live_odds_log.json"))
     except Exception: log = {}
