@@ -1474,6 +1474,7 @@ function fdMerge(data,resultRows,fixtureRows){
         x={date:dk,home:H,away:A,hs,as,...extra};L.matches.push(x);added.push(x);stats.results++;touched=true;
       }else{
         let f=false;for(const [kk,v] of Object.entries(extra))if(x[kk]==null){x[kk]=v;f=true}
+        if(x.src==="espn"){if(x.hs!==hs||x.as!==as){x.hs=hs;x.as=as;Object.values(data.predictions||{}).forEach(d=>Object.values(d.items||{}).forEach(p=>{if(p.league===code&&p.home===H&&p.away===A&&p.result&&!p.backtest)delete p.result}))}delete x.src;f=true}   // football-data's result is the record
         if(f){stats.filled++;touched=true}
       }
     });
@@ -1483,7 +1484,12 @@ function fdMerge(data,resultRows,fixtureRows){
       const dt=fdDate(r.Date);if(!dt)return;
       const H=team(r.HomeTeam),A=team(r.AwayTeam);
       if(!H||!A){stats.unmatched.add(`${LEAGUE_NAMES[code]||code}: ${!H?r.HomeTeam:r.AwayTeam}`);return}
-      const dk=fdKey(...dt);if(fdNear(L.matches,H,A,dk,3))return;   // already played
+      const dk=fdKey(...dt);
+      {const m=fdNear(L.matches,H,A,dk,3);if(m){   // already played; an early ESPN result still needs this fixture's prices
+        if(m.src==="espn"){const o=fdProb(r.AvgH||r.B365H||r.AvgCH||r.B365CH||r.PSCH,r.AvgD||r.B365D||r.AvgCD||r.B365CD||r.PSCD,r.AvgA||r.B365A||r.AvgCA||r.B365CA||r.PSCA);
+          if(o&&!m.odds)m.odds=o;if(!m.b365){const b=fdB365(r,"")||fdB365(r,"C");if(b)m.b365=b}if(!m.max){const x=fdMax(r,"")||fdMax(r,"C");if(x)m.max=x}
+          if(m.o25==null){const ou=fdOU(r);if(ou!=null)m.o25=ou}}
+        return}}
       const tm=(r.Time||"15:00").match(/(\d{1,2}):(\d{2})/)||[0,15,0];
       const start=fdIso(fdUkToUtc(dt[0],dt[1],dt[2],+tm[1],+tm[2]));
       const o=fdProb(r.AvgH||r.B365H||r.AvgCH||r.B365CH||r.PSCH,r.AvgD||r.B365D||r.AvgCD||r.B365CD||r.PSCD,r.AvgA||r.B365A||r.AvgCA||r.B365CA||r.PSCA),ou=fdOU(r);
@@ -1717,11 +1723,41 @@ function applyLiveOdds(data,lo){
   }
   return st;
 }
+/* Final scores from ESPN (saved every two hours with the prices): added as results straight away so picks and accas settle
+   within a couple of hours of full time. When football-data.co.uk's own results arrive they fill in the stats and odds. */
+function applyLiveResults(data,lr){
+  let n=0;if(!data||!lr||!lr.results)return n;const maps={},touched={};
+  for(const r of lr.results){
+    const L=data.leagues[r.lg];if(!L||r.hs==null||r.as==null)continue;
+    const M=maps[r.lg]||(maps[r.lg]=liveMapper(L)),H=M(r.home,r.homeShort),A=M(r.away,r.awayShort);
+    if(!H||!A||H===A)continue;
+    const dk=keyFmt.format(new Date(r.start));L.matches=L.matches||[];
+    if(fdNear(L.matches,H,A,dk,3))continue;
+    if(!touched[r.lg]){const before={};L.matches.forEach(x=>[[x.home,x.hs,x.as],[x.away,x.as,x.hs]].forEach(([t,gf,ga])=>{const a=before[t]=before[t]||{n:0,w:0,d:0,l:0};a.n++;gf>ga?a.w++:gf<ga?a.l++:a.d++}));touched[r.lg]={before,added:[]}}
+    const f=fdNear(L.fixtures,H,A,dk,3),x={date:dk,home:H,away:A,hs:r.hs,as:r.as,src:"espn"};
+    if(f){const so=f.odds||f.feed;if(so)x.odds=so;if(f.ou!=null)x.o25=f.ou;["b365","max","b365ou","maxou"].forEach(k=>{if(f[k])x[k]=f[k]})}
+    L.matches.push(x);touched[r.lg].added.push(x);n++;
+  }
+  const now=Date.now();
+  for(const [c,t] of Object.entries(touched)){const L=data.leagues[c];
+    L.matches.sort((p,q)=>p.date.localeCompare(q.date));fdRebuildTable(L,t.before,t.added);
+    L.fixtures=(L.fixtures||[]).filter(f=>!fdNear(L.matches,f.home,f.away,f.start,3))}
+  if(n)Object.values(data.predictions||{}).forEach(doc=>Object.values(doc.items||{}).forEach(p=>{
+    if(p.backtest||p.result||new Date(p.start).getTime()>now)return;
+    const L=data.leagues[p.league];const x=L&&fdNear(L.matches,p.home,p.away,p.start,3);
+    if(x)p.result={hs:x.hs,as:x.as,outcome:x.hs>x.as?"H":x.hs<x.as?"A":"X"}}));
+  return n;
+}
 async function loadLive(){
   if(!current)return;
-  try{const r=await fetch(LIVE_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const lo=await r.json();
-    const st=applyLiveOdds(current,lo);if(st.priced||st.added){store(current);state.live={...st,at:lo.updated};render()}
+  let ch=false;
+  try{const r=await fetch(LIVE_URL+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const lo=await r.json();
+    const st=applyLiveOdds(current,lo);if(st.priced||st.added){state.live={...st,at:lo.updated};ch=true}}
   }catch(e){}
+  try{const r=await fetch(LIVE_URL.replace("live_odds.json","live_results.json")+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const lr=await r.json();
+    if(applyLiveResults(current,lr))ch=true}
+  }catch(e){}
+  if(ch){store(current);render();renderRecord();renderSport()}
 }
 
 /* ---------- tabs ---------- */
