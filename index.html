@@ -1872,27 +1872,29 @@ function goRender(){
 try{const v=+localStorage.getItem("poAccaMin");if(v===0.65)ac.min=v}catch(e){}
 try{if(localStorage.getItem("poAutoMode")==="acca")ac.mode="acca"}catch(e){}
 function acBuild(done,wait){
-  const byDay=new Map();done.forEach(b=>{if(!byDay.has(b.date))byDay.set(b.date,[]);byDay.get(b.date).push(b)});
-  const accas=[];let run=0;
-  [...byDay.keys()].sort().forEach(d=>{
-    const legs=byDay.get(d).filter(b=>b.odds>1&&b.conf>=ac.min).sort((a,b)=>b.conf-a.conf).slice(0,6);if(legs.length<6)return;
-    const odds=legs.reduce((a,b)=>a*b.odds,1),win=legs.every(b=>b.win),pl=win?at.stake*(odds-1):-at.stake;run+=pl;
-    accas.push({date:d,legs,odds,win,pl,run,hits:legs.filter(b=>b.win).length});
-  });
-  // next acca: the first upcoming day with six priced strong picks, otherwise the first day with any
-  const wd=new Map();wait.filter(w=>w.conf>=ac.min).forEach(w=>{if(!wd.has(w.date))wd.set(w.date,[]);wd.get(w.date).push(w)});
-  const now=Date.now(),days=[];
-  for(const d of [...wd.keys()].sort()){const all=wd.get(d).sort((a,b)=>b.conf-a.conf),priced=all.filter(w=>w.odds>1),full=priced.length>=6,legs=(full?priced:all).slice(0,6);
-    if(!legs.length)continue;days.push({date:d,legs,full,priced:priced.length,count:all.length,started:legs.some(w=>w.start&&Date.parse(w.start)<=now)})}
+  // One acca per day, fixed to the six strongest priced picks of that day, whether or not their results are in yet,
+  // so the legs shown before kick-off are the legs that get settled (results arriving at different times can't reshuffle them).
+  const byDay=new Map(),add=(b,res)=>{if(b.conf<ac.min)return;if(!byDay.has(b.date))byDay.set(b.date,[]);byDay.get(b.date).push({b,res})};
+  done.forEach(b=>add(b,true));wait.forEach(w=>add(w,false));
+  const now=Date.now(),accas=[],days=[];let run=0;
+  for(const d of [...byDay.keys()].sort()){
+    const all=byDay.get(d).sort((x,y)=>y.b.conf-x.b.conf),priced=all.filter(x=>x.b.odds>1),full=priced.length>=6,pick=(full?priced:all).slice(0,6);
+    if(full&&pick.every(x=>x.res)){const legs=pick.map(x=>x.b),odds=legs.reduce((p,b)=>p*b.odds,1),win=legs.every(b=>b.win),pl=win?at.stake*(odds-1):-at.stake;run+=pl;
+      accas.push({date:d,legs,odds,win,pl,run,hits:legs.filter(b=>b.win).length});continue}
+    if(pick.every(x=>x.res))continue; // a past day that never had six priced picks
+    const legs=pick.map(x=>x.b),started=pick.some(x=>x.res||(x.b.start&&Date.parse(x.b.start)<=now));
+    days.push({date:d,legs,full,priced:priced.length,count:all.length,started});
+  }
+  // next acca: the first upcoming day that hasn't kicked off; waiting: full accas already under way
   const next=days.find(x=>!x.started)||null,waiting=days.filter(x=>x.started&&x.full);
   return {accas,next,waiting};
 }
 function acCard(next){
   const c=el("div","ac-card next"),top=el("div","top"),odds=next.full?next.legs.reduce((a,b)=>a*b.odds,1):null,started=next.started;
   top.append(el("b",null,dayFmt.format(new Date(next.date+"T12:00:00Z"))+(started?" · waiting for results":"")),el("span","pl",odds?`odds ${odds.toFixed(2)} · ${btG(at.stake)} wins ${btG(at.stake*(odds-1))}`:""));c.append(top);
-  if(started)c.append(el("p","bt-hint","These matches have kicked off. The acca moves into the running total once football-data.co.uk posts all six results, usually within a day or two."));
+  if(started)c.append(el("p","bt-hint","These matches have kicked off. The acca keeps these six legs and moves into the running total once football-data.co.uk posts all six results, usually within a day or two."));
   else if(!next.full)c.append(el("p","bt-hint",next.count<6?`Only ${next.count} strong pick${next.count===1?"":"s"} that day so far, so no full acca yet.`:`Bet365 odds are in for ${next.priced} of these so far. The full acca odds appear once all six are priced.`));
-  const ul=el("ul","ac-legs");next.legs.forEach(w=>{const li=el("li");li.append(el("span","mk w","•"));const t=el("span",null,w.name+" to win ");t.append(el("small",null,`${w.h} v ${w.a} · ${w.lg}`+(w.start?` · ${timeFmt.format(new Date(w.start))}`:"")+` · ${pct(w.conf)}`));li.append(t,el("span","o",w.odds?dec2(w.odds):"–"));ul.append(li)});c.append(ul);
+  const ul=el("ul","ac-legs");next.legs.forEach(w=>{const li=el("li");li.append(w.win===true?el("span","mk y","✓"):w.win===false?el("span","mk n","✗"):el("span","mk w","•"));const t=el("span",null,w.name+" to win ");t.append(el("small",null,`${w.h} v ${w.a} · ${w.lg}`+(w.start?` · ${timeFmt.format(new Date(w.start))}`:"")+` · ${pct(w.conf)}`));li.append(t,el("span","o",w.odds?dec2(w.odds):"–"));ul.append(li)});c.append(ul);
   let bestBook="Bet365";
   if(!started&&next.legs.length===6){
     const rows=FD_BOOKS.map(([c,nm])=>{const os=next.legs.map(w=>w.books&&w.books[c]);return os.every(o=>o>1)?{nm,odds:os.reduce((a,b)=>a*b,1)}:null}).filter(Boolean).sort((a,b)=>b.odds-a.odds);
