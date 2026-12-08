@@ -25,7 +25,7 @@ html,body{margin:0}body{font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
   --bg:#f3ecd9; --panel:#fbf7ea; --ink:#1d2a44; --muted:#545c70; --line:#c9bfa5; --rule:#1d2a44;
   --home:#1d2a44; --draw:#8f8772; --away:#a8500c; --accent:#c8102e; --accent-ink:#9e0c24;
   --chip:#ebe2cb; --shadow:none; --warn:#8a5200; --warn-bg:#f7e3bd; --good:#1f6b3a; --bad:#b00d28;
-  --box-bg:#1d2a44; --box-ink:#f3ecd9; --box-pos:#ffd166; --box-neg:#ffa3a3;
+  --box-bg:#1d2a44; --box-ink:#f3ecd9; --box-pos:#ffd166; --box-neg:#ffa3a3; --brown:#6b3a17;
   --display:"Oswald","Arial Narrow",Impact,sans-serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Courier Prime","Courier New",ui-monospace,monospace;
@@ -34,19 +34,19 @@ html,body{margin:0}body{font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
   --bg:#141c2e; --panel:#1b2540; --ink:#f3ecd9; --muted:#b3ad98; --line:#3a4663; --rule:#d9d0b8;
   --home:#c9d4f2; --draw:#857f6c; --away:#f0a15a; --accent:#e0283c; --accent-ink:#ff8a95;
   --chip:#232f4d; --shadow:none; --warn:#f0b35c; --warn-bg:#33270f; --good:#6fd18f; --bad:#ff7a7a;
-  --box-bg:#f3ecd9; --box-ink:#1d2a44; --box-pos:#1f6b3a; --box-neg:#b00d28; color-scheme:dark}}
+  --box-bg:#f3ecd9; --box-ink:#1d2a44; --box-pos:#1f6b3a; --box-neg:#b00d28; --brown:#d39a63; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141c2e; --panel:#1b2540; --ink:#f3ecd9; --muted:#b3ad98; --line:#3a4663; --rule:#d9d0b8;
   --home:#c9d4f2; --draw:#857f6c; --away:#f0a15a; --accent:#e0283c; --accent-ink:#ff8a95;
   --chip:#232f4d; --shadow:none; --warn:#f0b35c; --warn-bg:#33270f; --good:#6fd18f; --bad:#ff7a7a;
-  --box-bg:#f3ecd9; --box-ink:#1d2a44; --box-pos:#1f6b3a; --box-neg:#b00d28; color-scheme:dark}
+  --box-bg:#f3ecd9; --box-ink:#1d2a44; --box-pos:#1f6b3a; --box-neg:#b00d28; --brown:#d39a63; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,52px);line-height:.9;letter-spacing:.01em;text-transform:uppercase;margin:0;text-wrap:balance}
-h1 span{color:var(--accent)}
+h1 span{color:var(--brown)}
 .swarn{grid-column:1/-1;background:var(--warn-bg);color:var(--ink);border:1px solid var(--warn);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px;max-width:60ch}
 .swarn p{margin:0 0 8px}
 .swarn-act{display:flex;gap:8px;flex-wrap:wrap}
@@ -281,7 +281,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 /* ---------- Pools coupon look (overrides) ---------- */
 .wrap *{border-radius:0!important}
 h1,.rota-name{font-family:var(--display);font-weight:700;letter-spacing:.02em}
-h1 span{color:var(--accent)}
+h1 span{color:var(--brown)}
 .list,.filters,.banker,.bt-panel,.ac-card,.at-row,.bt-slip,.rota,.tbl,.results details,.who-card,.empty{border:2px solid var(--rule);box-shadow:none}
 .ac-card,.at-row,.bt-slip{border-left-width:6px}
 .rota{border-left:6px solid var(--accent)}
@@ -294,6 +294,7 @@ h1 span{color:var(--accent)}
 .sport button:first-child{border-left:0!important}
 .sport button[aria-pressed="true"]{background:var(--accent);color:#fff}
 @media (max-width:520px){.sport button{font-size:14px;padding:12px 2px;letter-spacing:.03em}}
+@media (max-width:420px){.sport button{font-size:13px;letter-spacing:.01em}}
 .tabs{border-bottom:2px solid var(--rule)}
 .tabs button{font:600 13px/1 var(--display);letter-spacing:.06em;border:1.5px solid var(--rule);background:transparent}
 .tabs button[aria-pressed="true"]{background:var(--rule);color:var(--bg);border-color:var(--rule)}
@@ -339,19 +340,19 @@ h1 span{color:var(--accent)}
     <h1>The <span>Brown</span> Streak</h1>
     <div class="tagline" id="tagline">Football picks. Occasionally messy.</div>
     <div class="status" id="fbStatus">
-      <div class="asof" id="asof">Loading fixtures…</div>
+      <div class="asof" id="asof">Dropping the kids off… loading fixtures</div>
       <div class="asof" id="next"></div>
       <div class="refresh" id="refreshBox" hidden>
-        <button class="btn ghost" id="refreshBtn" type="button">Check for new data</button>
+        <button class="btn ghost" id="refreshBtn" type="button">Flush</button>
         <span class="asof" id="refreshMsg"></span>
       </div>
     </div>
   </header>
   <div class="sport" id="sport" role="group" aria-label="Sport">
-    <button type="button" data-s="today" aria-pressed="false">Today</button>
+    <button type="button" data-s="today" aria-pressed="false">Movements</button>
     <button type="button" data-s="football" aria-pressed="true">Football</button>
     <button type="button" data-s="auto" aria-pressed="false">Auto bet</button>
-    <button type="button" data-s="bets" aria-pressed="false">Bets</button>
+    <button type="button" data-s="bets" aria-pressed="false">The Log</button>
   </div>
   <section class="rota" id="rota" aria-live="polite">
     <div class="rota-main">
@@ -533,7 +534,7 @@ h1 span{color:var(--accent)}
     </div>
     <div class="label">By bet type</div>
     <div class="tbl" id="btMarkets" style="margin:6px 0 18px"></div>
-    <div class="label">Your bets</div>
+    <div class="label">The Log</div>
     <div class="bt-slips" id="btSlips"></div>
     <div class="bt-store" id="btStore"></div>
     <section class="method">
@@ -820,7 +821,7 @@ function renderFilters(){
   mk(document.getElementById("dayPresets"),dayPresets(),"dFrom","dTo");
   mk(document.getElementById("timePresets"),TIME_PRESETS,"tFrom","tTo");
   const sb=document.getElementById("strengthPresets");sb.replaceChildren();
-  [["All picks",""],["Strong only","strong"],["Strong and lean","lean"]].forEach(([n,v])=>{const bt=el("button",null,n);bt.type="button";bt.setAttribute("aria-pressed",String((F.strength||"")===v));
+  [["All picks",""],["Solid only","strong"],["Solid to loose","lean"]].forEach(([n,v])=>{const bt=el("button",null,n);bt.type="button";bt.setAttribute("aria-pressed",String((F.strength||"")===v));
     bt.onclick=()=>{if(F.strength==="strong"&&v!=="strong"){state.askStrength=v;render();return}state.askStrength=null;F.strength=v;saveF();render()};sb.append(bt)});
   // warning before showing weaker picks
   let warn=document.getElementById("strengthWarn");if(warn)warn.remove();
@@ -961,7 +962,7 @@ function b365Return(list){
 const sgbp=v=>(v>0?"+£":v<0?"−£":"£")+Math.abs(v).toFixed(2);
 function pickLabel(m){
   const {p}=m; const name=p.pick==="H"?m.h.team:p.pick==="A"?m.a.team:"Draw";
-  return {code:p.pick==="X"?"X":p.pick==="H"?"1":"2",name,strong:p.conf>=.6&&p.pick!=="X",word:p.conf>=.6?"Strong":p.conf>=.45?"Lean":"Toss-up"};
+  return {code:p.pick==="X"?"X":p.pick==="H"?"1":"2",name,strong:p.conf>=.6&&p.pick!=="X",word:p.conf>=.6&&p.pick!=="X"?"Solid":p.conf>=.52?"Firm":p.conf>=.45?"Loose":"Runny"};
 }
 function render(){renderRota();renderMain();renderRecord();if(!document.getElementById("tdView").hidden&&typeof tdRender==="function")tdRender();if(!document.getElementById("atView").hidden&&typeof atRender==="function")atRender()}
 function renderMain(){
@@ -975,7 +976,7 @@ function renderMain(){
   const main=document.getElementById("fixtures");
   main.replaceChildren();
   if(!ms.length){
-    if(state.group==="fav"&&!state.q){main.append(el("div","empty",FAVS.teams.length||FAVS.leagues.length?"No upcoming matches for your favourites in this window.":"No favourites yet. Open any match and tap ☆ Follow to add a team or league."));document.getElementById("bankersWrap").hidden=true;return}
+    if(state.group==="fav"&&!state.q){main.append(el("div","empty",FAVS.teams.length||FAVS.leagues.length?"Nothing to see here. Wash your hands. (No upcoming matches for your favourites in this window.)":"No favourites yet. Open any match and tap ☆ Follow to add a team or league."));document.getElementById("bankersWrap").hidden=true;return}
     main.append(el("div","empty",!Object.keys(state.leagues).length?"Upcoming fixtures will appear here once the latest data loads.":filtered?(state.q?`No upcoming match for a team matching "${state.q}" with these filters. Check the spelling, or clear the other filters.`:state.f.strength?"No picks this strong match these filters. Try \"Strong and lean\", widen the dates or times, or clear the filters.":"No matches kick off in this window. Widen the dates or times, or clear the filters."):"No upcoming fixtures in this data. Ask Claude to refresh the fixtures."));
     document.getElementById("bankersWrap").hidden=true; return;
   }
@@ -1203,7 +1204,7 @@ function backtestBlock(bt,filtered){
   tile("Brier score",S.brier.toFixed(3),"lower is better; guessing scores 0.667");
   {const r=b365Return(bt);if(r.n)tile("£1 on each at Bet365",(r.pl>=0?"+":"")+(100*r.pl/r.n).toFixed(1)+"%",`${sgbp(r.pl)} from ${r.n} bets at Bet365's early odds`)}
   wrap.append(top);
-  const bands=[["Strong (60%+)",x=>x.conf>=.6&&x.pick!=="X"],["Lean (45–60%)",x=>x.conf>=.45&&!(x.conf>=.6&&x.pick!=="X")],["Toss-up (under 45%)",x=>x.conf<.45]];
+  const bands=[["Solid (60%+)",x=>x.conf>=.6&&x.pick!=="X"],["Firm & loose (45–60%)",x=>x.conf>=.45&&!(x.conf>=.6&&x.pick!=="X")],["Runny (under 45%)",x=>x.conf<.45]];
   const w=el("div","tbl");const t=el("table");const th=el("thead");const tr=el("tr");["Pick type","Matches","Correct","Expected"].forEach(h=>tr.append(el("th",null,h)));th.append(tr);t.append(th);
   const tb=el("tbody");bands.forEach(([n,f])=>{const s=scoreSet(bt.filter(f));const r=el("tr");[n,String(s.n),s.n?pct(s.rate):"–",s.n?pct(s.conf):"–"].forEach(c=>r.append(el("td",null,c)));tb.append(r)});t.append(tb);w.append(t);wrap.append(w);
   // stats model vs odds vs the blend actually used
@@ -1251,7 +1252,7 @@ function renderRecord(){
   {const r=b365Return(done);if(r.n)tile("£1 on each at Bet365",(r.pl>=0?"+":"")+(100*r.pl/r.n).toFixed(1)+"%",`${sgbp(r.pl)} from ${r.n} bets at Bet365's early odds`)}
   body.append(top);
   // by confidence band
-  const bands=[["Strong (60%+)",x=>x.conf>=.6],["Lean (45–60%)",x=>x.conf>=.45&&x.conf<.6],["Toss-up (under 45%)",x=>x.conf<.45]];
+  const bands=[["Solid (60%+)",x=>x.conf>=.6],["Firm & loose (45–60%)",x=>x.conf>=.45&&x.conf<.6],["Runny (under 45%)",x=>x.conf<.45]];
   const mkTable=(head,rows)=>{const w=el("div","tbl");const t=el("table");const tr=el("tr");head.forEach(h=>tr.append(el("th",null,h)));const th=el("thead");th.append(tr);t.append(th);const tb=el("tbody");rows.forEach(r=>{const x=el("tr");r.forEach(c=>x.append(el("td",null,c)));tb.append(x)});t.append(tb);w.append(t);return w};
   const bandRows=bands.map(([n,f])=>{const s=scoreSet(done.filter(f));return [n,String(s.n),s.n?pct(s.rate):"–",s.n?pct(s.conf):"–"]});
   body.append(el("div","label","By confidence"));
@@ -1270,7 +1271,7 @@ function renderRecord(){
   });
   const lab2=el("div","label","Latest results");lab2.style.marginTop="14px";body.append(lab2,rec);
   body.append(el("p","rec-note",tuningNote()));
-  body.append(el("p","rec-note","\"Expected\" is the average confidence of those picks. If Strong picks are expected to land 68% of the time and actually land 68%, the percentages can be trusted. A few dozen results are needed before these numbers mean much."));
+  body.append(el("p","rec-note","\"Expected\" is the average confidence of those picks. If Solid picks are expected to land 68% of the time and actually land 68%, the percentages can be trusted. A few dozen results are needed before these numbers mean much."));
 }
 
 /* ---------- refresh ---------- */
@@ -1720,7 +1721,7 @@ async function loadData(byUser){
     applyData(b,b.fdUpdatedAt?"Last updated from football-data.co.uk: "+whenTxt(b.fdUpdatedAt):"Built-in data from "+whenTxt(b.generatedAt))}
   if(busy)return;
   if(!byUser&&current.fdUpdatedAt&&Date.now()-new Date(current.fdUpdatedAt).getTime()<FD_MIN_GAP)return;
-  busy=true;msg.textContent="Downloading the latest results and fixtures from football-data.co.uk…";
+  busy=true;const loo=["Dropping the kids off…","Clenching…","Reading the paper…","Nearly done, just wiping up…"];let li=0;msg.textContent="Flushing… "+loo[0];const looT=setInterval(()=>{li=(li+1)%loo.length;msg.textContent="Flushing… "+loo[li]},1400);
   try{
     const {data,st}=await fdUpdate(current);
     data.builtAt=current.builtAt||"";
@@ -1734,10 +1735,10 @@ async function loadData(byUser){
     if(!st.gotFixtures)bits.push("fixtures file not available");
     if(st.unmatched.size)bits.push(`${st.unmatched.size} team name${st.unmatched.size>1?"s":""} not recognised`);
     setTimeout(loadLive,0);
-    applyData(data,"Updated from football-data.co.uk at "+timeFmt.format(new Date())+": "+bits.join(", ")+".");
+    applyData(data,"Flushed. Fresh from football-data.co.uk at "+timeFmt.format(new Date())+": "+bits.join(", ")+".");
   }catch(e){
-    msg.textContent="Couldn't reach football-data.co.uk, so this is the data from "+whenTxt(current.generatedAt)+". Tap Check for new data to try again.";
-  }finally{busy=false}
+    msg.textContent="Couldn't reach football-data.co.uk, so this is the data from "+whenTxt(current.generatedAt)+". Tap Flush to try again.";
+  }finally{busy=false;clearInterval(looT)}
 }
 
 
@@ -1828,7 +1829,7 @@ function renderSport(){
   document.getElementById("atView").hidden=sport!=="auto";
   document.getElementById("tdView").hidden=sport!=="today";
   document.getElementById("rota").hidden=sport==="bets"||sport==="auto";
-  document.getElementById("tagline").textContent=sport==="bets"?"Your bet log":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Today's best picks. Occasionally messy.":"Football picks. Occasionally messy. · 37 leagues";
+  document.getElementById("tagline").textContent=sport==="bets"?"The Log · your bets, logged":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Today's movements. Occasionally messy.":"Football picks. Occasionally messy. · 37 leagues";
   if(sport==="bets")btRender();
   if(sport==="auto")atRender();
   if(sport==="today")tdRender();
@@ -1985,19 +1986,20 @@ function acBuild(done,wait){
 }
 function acCard(next){
   const c=el("div","ac-card next"),top=el("div","top"),odds=next.full?next.legs.reduce((a,b)=>a*b.odds,1):null,started=next.started;
-  top.append(el("b",null,dayFmt.format(new Date(next.date+"T12:00:00Z"))+(started?" · waiting for results":"")),el("span","pl",odds?`odds ${odds.toFixed(2)} · ${btG(at.stake)} wins ${btG(at.stake*(odds-1))}`:""));c.append(top);
+  const nW=next.legs.filter(w=>w.win===true).length,nL=next.legs.filter(w=>w.win===false).length,nP=next.legs.length-nW-nL;
+  top.append(el("b",null,dayFmt.format(new Date(next.date+"T12:00:00Z"))+(started?(nL?" · gone down the pan":nW===5&&nP===1?" · squeaky bum time":" · waiting for results"):"")),el("span","pl",odds?`odds ${odds.toFixed(2)} · ${btG(at.stake)} wins ${btG(at.stake*(odds-1))}`:""));c.append(top);
   if(started)c.append(el("p","bt-hint","These matches have kicked off. The acca keeps these six legs and moves into the running total once football-data.co.uk posts all six results, usually within a day or two."));
   else if(!next.full)c.append(el("p","bt-hint",next.count<6?`Only ${next.count} strong pick${next.count===1?"":"s"} that day so far, so no full acca yet.`:`Bet365 odds are in for ${next.priced} of these so far. The full acca odds appear once all six are priced.`));
   const ul=el("ul","ac-legs");next.legs.forEach(w=>{const li=el("li");li.append(w.win===true?el("span","mk y","✓"):w.win===false?el("span","mk n","✗"):el("span","mk w","•"));const t=el("span",null,w.name+" to win ");t.append(el("small",null,`${w.h} v ${w.a} · ${w.lg}`+(w.start?` · ${timeFmt.format(new Date(w.start))}`:"")+` · ${pct(w.conf)}`));li.append(t,el("span","o",w.odds?dec2(w.odds):"–"));ul.append(li)});c.append(ul);
   let bestBook="Bet365";
   if(!started&&next.legs.length===6){
     const rows=FD_BOOKS.map(([c,nm])=>{const os=next.legs.map(w=>w.books&&w.books[c]);return os.every(o=>o>1)?{nm,odds:os.reduce((a,b)=>a*b,1)}:null}).filter(Boolean).sort((a,b)=>b.odds-a.odds);
-    if(rows.length){bestBook=rows[0].nm;const bx=el("div","ac-books");bx.append(el("div","label","Best acca price by bookmaker"));
+    if(rows.length){bestBook=rows[0].nm;const bx=el("div","ac-books");bx.append(el("div","label","Best place to drop it"));
       const ul2=el("ol");rows.forEach((r,i)=>{const li=el("li",i?null:"top");li.append(el("span",null,r.nm),el("span","o",`${r.odds.toFixed(2)} · ${btG(at.stake)} wins ${btG(at.stake*(r.odds-1))}`));ul2.append(li)});bx.append(ul2);
       const miss=FD_BOOKS.length-rows.length;
       bx.append(el("p","bt-hint",`Prices from football-data.co.uk's latest odds posting (Tuesdays and Fridays), so they may have moved. Check for acca boosts or insurance on the day.`+(miss?` ${miss} bookmaker${miss===1?" doesn't":"s don't"} price all six legs in the data.`:"")));c.append(bx)}
   }
-  if(next.full&&!started){const b=el("button","btn ghost","Log this acca in Bets");b.type="button";b.style.marginTop="10px";
+  if(next.full&&!started){const b=el("button","btn ghost","Log this acca in The Log");b.type="button";b.style.marginTop="10px";
     b.onclick=()=>btPrefill({d:next.date,e:`6-fold acca, ${next.legs.length} matches`,s:next.legs.map(w=>w.name).join(", "),o:odds.toFixed(2),m:"Accumulator",b:bestBook,n:"Brown Streak strong-picks acca"});c.append(b)}
   return c;
 }
@@ -2005,7 +2007,7 @@ function acRender(done,wait){
   const {accas,next,waiting}=acBuild(done,wait),n=accas.length,won=accas.filter(a=>a.win).length,pl=n?accas[n-1].run:0,cls=pl>0?"bt-pos":pl<0?"bt-neg":"";
   const T=document.getElementById("acTotal");T.replaceChildren();
   if(!n)T.append(el("div","empty","No day has had six settled strong picks with Bet365 odds yet. Try \"With season replay\" above to see this season's earlier matchdays."));
-  else T.append(el("div","big "+cls,btSG(pl)),el("div","of",`running total from ${n} acca${n===1?"":"s"} of ${btG(at.stake)}, since ${btDate(accas[0].date)}`));
+  else T.append(el("div","big "+cls,btSG(pl)),el("div","of",`running total from ${n} acca${n===1?"":"s"} of ${btG(at.stake)}, since ${btDate(accas[0].date)}`+(pl<0?". You're in the brown stuff.":"")));
   const tl=document.getElementById("acTiles");tl.replaceChildren();
   const tile=(k,v,sub,c)=>{const t=el("div","stat"),vv=el("div","v",v);if(c)vv.classList.add(c);t.append(el("div","label",k),vv);if(sub)t.append(el("div","sub",sub));tl.append(t)};
   if(n){
@@ -2031,14 +2033,14 @@ function acRender(done,wait){
   // past accas, newest first
   const list=document.getElementById("acList");list.replaceChildren();
   [...accas].reverse().forEach(a=>{const c=el("div","ac-card "+(a.win?"won":"lost")),top=el("div","top");
-    top.append(el("b",null,btDate(a.date)+(a.win?" · Won":` · Lost, ${a.hits} of 6`)),el("span","pl "+(a.win?"bt-pos":"bt-neg"),`${btSG(a.pl)} at ${a.odds.toFixed(2)} · total ${btSG(a.run)}`));c.append(top);
-    const ul=el("ul","ac-legs");a.legs.forEach(b=>{const li=el("li");li.append(el("span","mk "+(b.win?"y":"n"),b.win?"✓":"✗"));const t=el("span",null,b.name+" ");t.append(el("small",null,`${b.h} ${b.score||"v"} ${b.a} · ${b.lg}`));li.append(t,el("span","o",dec2(b.odds)));ul.append(li)});
+    top.append(el("b",null,btDate(a.date)+(a.win?" · Won · flushed with success":` · Lost, ${a.hits} of 6`+(a.hits===5?" · followed through":""))),el("span","pl "+(a.win?"bt-pos":"bt-neg"),`${btSG(a.pl)} at ${a.odds.toFixed(2)} · total ${btSG(a.run)}`));c.append(top);
+    const ul=el("ul","ac-legs");a.legs.forEach(b=>{const li=el("li");li.append(el("span","mk "+(b.win?"y":"n"),b.win?"✓":"✗"));const t=el("span",null,b.name+" ");const dr=!b.win&&/^(\d+)\D+\1$/.test(b.score||"");t.append(el("small",null,`${b.h} ${b.score||"v"} ${b.a} · ${b.lg}`+(dr?" · bit of a damp one":"")));li.append(t,el("span","o",dec2(b.odds)));ul.append(li)});
     c.append(ul);list.append(c)});
-  if(!n)list.append(el("div","empty","None yet."));
+  if(!n)list.append(el("div","empty","Nothing to see here. Wash your hands."));
 }
 // the current run of wins or losses at the end of a settled list (oldest first)
 function streakTile(list){let k=0;const last=list[list.length-1];if(!last)return null;for(let i=list.length-1;i>=0&&!!list[i].win===!!last.win;i--)k++;
-  return last.win?{v:`${k} won`,sub:k>=3?"the Brown Streak lives":"keep it going",c:"bt-pos"}:{v:`${k} lost`,sub:k>=3?"a messy one":"streak broken",c:"bt-neg"}}
+  return last.win?{v:`${k} won`,sub:k>=3?"the Brown Streak lives":"keep it going",c:"bt-pos"}:{v:`${k} lost`,sub:k>=3?"Code Brown":"streak broken",c:"bt-neg"}}
 function atRender(){
   document.querySelectorAll("#atMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===ac.mode)));
   document.getElementById("acView").hidden=ac.mode!=="acca";document.getElementById("atSingles").hidden=ac.mode!=="single";document.getElementById("goView").hidden=ac.mode!=="goals";
@@ -2053,7 +2055,7 @@ function atRender(){
   const cls=pl>0?"bt-pos":pl<0?"bt-neg":"";
   const T=document.getElementById("atTotal");T.replaceChildren();
   if(!n){T.append(el("div","empty",Object.keys(state.leagues).length?"No strong picks with Bet365 odds have been settled yet. They appear here once results come in.":"Loading the latest results and Bet365 odds…"))}
-  else{const big=el("div","big "+cls,btSG(pl));T.append(big,el("div","of",`running total from ${n} bet${n===1?"":"s"} of ${btG(at.stake)}, since ${btDate(done[0].date)}`))}
+  else{const big=el("div","big "+cls,btSG(pl));T.append(big,el("div","of",`running total from ${n} bet${n===1?"":"s"} of ${btG(at.stake)}, since ${btDate(done[0].date)}`+(pl<0?". You're in the brown stuff.":"")))}
   // tiles
   const tl=document.getElementById("atTiles");tl.replaceChildren();
   const tile=(k,v,sub,c)=>{const t=el("div","stat"),vv=el("div","v",v);if(c)vv.classList.add(c);t.append(el("div","label",k),vv);if(sub)t.append(el("div","sub",sub));tl.append(t)};
@@ -2199,7 +2201,7 @@ function btLimit(){
   const staked=real.reduce((a,b)=>a+b.stake,0),lost=-Math.min(0,real.filter(b=>b.result!=="pending").reduce((a,b)=>a+btProfit(b),0));
   box.append(el("div","label","This month (real money)"),el("div","asof",`Staked ${btG(staked)} · net loss ${btG(lost)}`));
   const lim=bt.settings.limit;
-  if(lim){const over=lost>=lim,bar=el("div","bt-lbar"+(over?" over":"")),i=el("i");i.style.width=Math.min(100,100*lost/lim)+"%";bar.append(i);box.append(bar,el("div","bt-hint",over?`You've reached your ${btG(lim)} monthly loss limit. Time for a break until next month.`:`${btG(lim-lost)} left of your ${btG(lim)} monthly loss limit.`))}
+  if(lim){const over=lost>=lim,bar=el("div","bt-lbar"+(over?" over":"")),i=el("i");i.style.width=Math.min(100,100*lost/lim)+"%";bar.append(i);box.append(bar,el("div","bt-hint",over?`You've been sat there too long. You've reached your ${btG(lim)} monthly loss limit, so it's time for a break until next month.`:`${btG(lim-lost)} left of your ${btG(lim)} monthly loss limit.`))}
   const row=el("div","row2"),lab=el("label","bt-hint","Monthly loss limit (£)");lab.htmlFor="btLimitIn";
   const inp=el("input");inp.id="btLimitIn";inp.type="text";inp.inputMode="decimal";inp.placeholder="e.g. 40";inp.value=lim??"";
   const b=el("button","btn ghost","Save limit");b.type="button";b.onclick=async()=>{bt.settings={...bt.settings,limit:btMoney(inp.value)||null};try{await btSaveSettings()}catch(e){}};
@@ -2218,7 +2220,7 @@ function btMarkets(settled){
 function btSlips(list){
   const box=document.getElementById("btSlips");box.replaceChildren();
   const sorted=[...list].sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0));
-  if(!sorted.length){box.append(el("div","empty","No bets in this view. Switch Real, Paper or All, or the time period above."));return}
+  if(!sorted.length){box.append(el("div","empty","Nothing to see here. Wash your hands. (No bets in this view: switch Real, Paper or All, or the time period above.)"));return}
   sorted.forEach(b=>{
     const s=el("article","bt-slip "+b.result),left=el("div");
     left.append(el("div","what",b.selection));
