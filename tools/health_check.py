@@ -1,4 +1,4 @@
-# Daily check that every Pitch Oracle updater is still working. Prints "ALL OK" or one line per problem.
+# Daily check that every Brown Streak (Pitch Oracle) updater is still working. Prints "ALL OK" or one line per problem.
 # Uses GitHub's public API for the repo's workflow runs, and the timestamps inside the data files.
 import json, sys, datetime, urllib.request
 REPO = "markbrown3000/pitch-oracle"

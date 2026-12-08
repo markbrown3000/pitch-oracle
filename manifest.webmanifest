@@ -1,7 +1,7 @@
 {
-  "name": "Pitch Oracle: Match Predictor",
-  "short_name": "Pitch Oracle",
-  "description": "Football match predictions for 37 leagues, with an auto-bet tracker and bet log.",
+  "name": "The Brown Streak",
+  "short_name": "Brown Streak",
+  "description": "Football picks. Occasionally messy. Match predictions for 37 leagues, with an auto-bet tracker and bet log.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

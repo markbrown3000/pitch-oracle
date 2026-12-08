@@ -1,4 +1,4 @@
-# Pitch Oracle: Match Predictor (web)
+# The Brown Streak (formerly Pitch Oracle)
 
 Home, draw and away chances for every match in 37 football leagues, with an Auto bet tracker (singles, 6-fold accas and goals) and a bet log. The whole app is `index.html`, with the data built in. Open it in any browser, including Safari on iPhone.
 

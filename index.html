@@ -4,18 +4,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pitch Oracle">
+<meta name="apple-mobile-web-app-title" content="Brown Streak">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1d2a44">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pitch Oracle">
+<meta name="apple-mobile-web-app-title" content="Brown Streak">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Home, draw and away chances for every match in 37 leagues across Europe, the Americas and Asia.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Pitch Oracle: Match Predictor</title>
+<title>The Brown Streak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
 <style>
@@ -336,8 +336,8 @@ h1 span{color:var(--accent)}
 
 <div class="wrap">
   <header class="top">
-    <h1>Pitch <span>Oracle</span></h1>
-    <div class="tagline" id="tagline">Match Predictor · 37 leagues</div>
+    <h1>The <span>Brown</span> Streak</h1>
+    <div class="tagline" id="tagline">Football picks. Occasionally messy.</div>
     <div class="status" id="fbStatus">
       <div class="asof" id="asof">Loading fixtures…</div>
       <div class="asof" id="next"></div>
@@ -940,11 +940,11 @@ function b365For(m){const o=m.f.b365;return o&&o[OK[m.p.pick]]>1?o[OK[m.p.pick]]
 function ledgerLink(m){
   const L=pickLabel(m),odds=b365For(m);
   const data={d:keyFmt.format(m.start),e:`${m.h.team} v ${m.a.team}`,s:m.p.pick==="X"?"Draw":L.name+" to win",o:odds?dec2(odds):"",m:"Match result",b:"Bet365",
-    n:`Pitch Oracle ${L.word.toLowerCase()} pick, ${pct(m.p.conf)} (${m.lg.name})`};
+    n:`Brown Streak ${L.word.toLowerCase()} pick, ${pct(m.p.conf)} (${m.lg.name})`};
   const hex=[...new TextEncoder().encode(JSON.stringify(data))].map(b=>b.toString(16).padStart(2,"0")).join("");
   return BET_LEDGER+"#log-"+hex;
 }
-function ledgerA(m,label){const b=el("button","btn ghost logbet",label||"Log this bet");b.type="button";b.onclick=e=>{e.stopPropagation();const L=pickLabel(m),o=b365For(m);btPrefill({d:keyFmt.format(m.start),e:`${m.h.team} v ${m.a.team}`,s:m.p.pick==="X"?"Draw":L.name+" to win",o:o?dec2(o):"",m:"Match result",b:"Bet365",n:`Pitch Oracle ${L.word.toLowerCase()} pick, ${pct(m.p.conf)} (${m.lg.name})`})};return b}
+function ledgerA(m,label){const b=el("button","btn ghost logbet",label||"Log this bet");b.type="button";b.onclick=e=>{e.stopPropagation();const L=pickLabel(m),o=b365For(m);btPrefill({d:keyFmt.format(m.start),e:`${m.h.team} v ${m.a.team}`,s:m.p.pick==="X"?"Draw":L.name+" to win",o:o?dec2(o):"",m:"Match result",b:"Bet365",n:`Brown Streak ${L.word.toLowerCase()} pick, ${pct(m.p.conf)} (${m.lg.name})`})};return b}
 // what £1 on each pick would have returned at Bet365's odds (needs Bet365 prices on played matches)
 function b365Return(list){
   let n=0,pl=0;
@@ -1828,7 +1828,7 @@ function renderSport(){
   document.getElementById("atView").hidden=sport!=="auto";
   document.getElementById("tdView").hidden=sport!=="today";
   document.getElementById("rota").hidden=sport==="bets"||sport==="auto";
-  document.getElementById("tagline").textContent=sport==="bets"?"Your bet log":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Match Predictor · today's best picks":"Match Predictor · 37 leagues";
+  document.getElementById("tagline").textContent=sport==="bets"?"Your bet log":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Today's best picks. Occasionally messy.":"Football picks. Occasionally messy. · 37 leagues";
   if(sport==="bets")btRender();
   if(sport==="auto")atRender();
   if(sport==="today")tdRender();
@@ -1941,7 +1941,8 @@ function goRender(){
   const tile=(k,v,sub,c)=>{const t=el("div","stat"),vv=el("div","v",v);if(c)vv.classList.add(c);t.append(el("div","label",k),vv);if(sub)t.append(el("div","sub",sub));tl.append(t)};
   if(n){const ov=done.filter(b=>b.k==="o"),un=done.filter(b=>b.k==="u"),r=x=>x.length?`${x.filter(b=>b.win).length} of ${x.length} won · ${btSG(x.reduce((a,b)=>a+b.pl,0))}`:"none";
     tile("Won",`${won} of ${n}`,`${Math.round(100*won/n)}% of bets`);tile("Return on stake",btPct(pl/(n*at.stake)),`${btG(n*at.stake)} staked`,cls);
-    tile("Over 2.5 picks",String(ov.length),r(ov));tile("Under 2.5 picks",String(un.length),r(un))}
+    tile("Over 2.5 picks",String(ov.length),r(ov));tile("Under 2.5 picks",String(un.length),r(un));
+    {const st=streakTile(done);if(st)tile("Current streak",st.v,st.sub,st.c)}}
   const box=document.getElementById("goChart");
   if(n<2)box.innerHTML='<p class="bt-hint">The chart appears once two bets are settled.</p>';
   else{const ys=[0,...done.map(b=>b.run)],W=520,H=200,L=56,Rr=10,Tt=12,B=26;let lo=Math.min(0,...ys),hi=Math.max(0,...ys);if(hi-lo<1){hi+=1;lo-=1}
@@ -1997,7 +1998,7 @@ function acCard(next){
       bx.append(el("p","bt-hint",`Prices from football-data.co.uk's latest odds posting (Tuesdays and Fridays), so they may have moved. Check for acca boosts or insurance on the day.`+(miss?` ${miss} bookmaker${miss===1?" doesn't":"s don't"} price all six legs in the data.`:"")));c.append(bx)}
   }
   if(next.full&&!started){const b=el("button","btn ghost","Log this acca in Bets");b.type="button";b.style.marginTop="10px";
-    b.onclick=()=>btPrefill({d:next.date,e:`6-fold acca, ${next.legs.length} matches`,s:next.legs.map(w=>w.name).join(", "),o:odds.toFixed(2),m:"Accumulator",b:bestBook,n:"Pitch Oracle strong-picks acca"});c.append(b)}
+    b.onclick=()=>btPrefill({d:next.date,e:`6-fold acca, ${next.legs.length} matches`,s:next.legs.map(w=>w.name).join(", "),o:odds.toFixed(2),m:"Accumulator",b:bestBook,n:"Brown Streak strong-picks acca"});c.append(b)}
   return c;
 }
 function acRender(done,wait){
@@ -2013,6 +2014,7 @@ function acRender(done,wait){
     tile("Return on stake",btPct(pl/(n*at.stake)),`${btG(n*at.stake)} staked in total`,cls);
     tile("Average odds",avg.toFixed(2),`needs ${Math.round(100/avg)}% to land to break even`);
     tile("Lost by one leg",String(near),best?`best win: ${btSG(best.pl)} on ${btDate(best.date)}`:"no winning acca yet");
+    {const st=streakTile(accas);if(st)tile("Current streak",st.v,st.sub,st.c)}
   }
   const nx=document.getElementById("acNext");nx.replaceChildren();
   if(waiting.length){nx.append(el("div","label","Waiting for results"));waiting.forEach(d=>nx.append(acCard(d)));nx.append(el("div","label","Next acca"))}
@@ -2034,6 +2036,9 @@ function acRender(done,wait){
     c.append(ul);list.append(c)});
   if(!n)list.append(el("div","empty","None yet."));
 }
+// the current run of wins or losses at the end of a settled list (oldest first)
+function streakTile(list){let k=0;const last=list[list.length-1];if(!last)return null;for(let i=list.length-1;i>=0&&!!list[i].win===!!last.win;i--)k++;
+  return last.win?{v:`${k} won`,sub:k>=3?"the Brown Streak lives":"keep it going",c:"bt-pos"}:{v:`${k} lost`,sub:k>=3?"a messy one":"streak broken",c:"bt-neg"}}
 function atRender(){
   document.querySelectorAll("#atMode button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===ac.mode)));
   document.getElementById("acView").hidden=ac.mode!=="acca";document.getElementById("atSingles").hidden=ac.mode!=="single";document.getElementById("goView").hidden=ac.mode!=="goals";
@@ -2059,6 +2064,7 @@ function atRender(){
     let best=0,worst=0,c=0;done.forEach(b=>{c=b.win?Math.max(1,c+1):Math.min(-1,c-1);best=Math.max(best,c);worst=Math.min(worst,c)});
     let peak=0,dd=0;done.forEach(b=>{peak=Math.max(peak,b.run);dd=Math.max(dd,peak-b.run)});
     tile("Longest runs",`${best} won · ${-worst} lost`,`biggest drop from a high: ${btG(dd)}`);
+    {const st=streakTile(done);if(st)tile("Current streak",st.v,st.sub,st.c)}
   }
   // chart
   const box=document.getElementById("atChart");
@@ -2260,7 +2266,7 @@ function btPrefill(d){
   setSport("bets");btReset();
   $b("btDate").value=d.d||btToday();$b("btEvent").value=d.e||"";$b("btSel").value=d.s||"";$b("btOdds").value=d.o||"";$b("btBook").value=d.b||"Bet365";$b("btNote").value=d.n||"";
   if(d.m&&[...$b("btMarket").options].some(o=>o.value===d.m))$b("btMarket").value=d.m;
-  const f=$b("btFrom");f.hidden=false;f.textContent=d.msg?d.msg:d.o?`Filled in from Pitch Oracle with Bet365's odds of ${d.o}. Check they match what Bet365 shows now, enter your stake (or tick Paper bet), then press Add bet.`:"Filled in from Pitch Oracle. Bet365 hasn't priced this match in the data yet, so type in the odds Bet365 shows, your stake (or tick Paper bet), then press Add bet.";
+  const f=$b("btFrom");f.hidden=false;f.textContent=d.msg?d.msg:d.o?`Filled in from The Brown Streak with Bet365's odds of ${d.o}. Check they match what Bet365 shows now, enter your stake (or tick Paper bet), then press Add bet.`:"Filled in from Pitch Oracle. Bet365 hasn't priced this match in the data yet, so type in the odds Bet365 shows, your stake (or tick Paper bet), then press Add bet.";
   setTimeout(()=>{$b("btForm").scrollIntoView({block:"start",behavior:"smooth"});$b("btStake").focus({preventScroll:true})},50);
 }
 $b("btResult").onchange=()=>{$b("btCashWrap").hidden=$b("btResult").value!=="cashed"};
