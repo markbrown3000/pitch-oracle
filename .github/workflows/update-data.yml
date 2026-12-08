@@ -23,6 +23,7 @@ jobs:
           curl -fsSL -A "$UA" -o data/Latest_Results.csv https://www.football-data.co.uk/mmz4281/2627/Latest_Results.csv || true
           curl -fsSL -A "$UA" -o data/new_leagues_data.xlsx https://www.football-data.co.uk/new/new_leagues_data.xlsx || true
           curl -fsSL -A "$UA" -o data/new_league_fixtures.csv https://www.football-data.co.uk/new_league_fixtures.csv || true
+          curl -fsSL -A "$UA" -o data/new_latest_results.csv https://www.football-data.co.uk/new/Latest_Results.csv || true
           ls -la data
       - name: Make the compact copy the page downloads
         run: |
