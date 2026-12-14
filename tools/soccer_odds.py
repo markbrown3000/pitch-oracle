@@ -14,7 +14,9 @@ SLUGS = {"epl": "eng.1", "championship": "eng.2", "league_one": "eng.3", "league
          "eredivisie": "ned.1", "belgium": "bel.1", "primeira": "por.1", "super_lig": "tur.1", "greece": "gre.1",
          "austria": "aut.1", "denmark": "den.1", "switzerland": "sui.1", "poland": "pol.1", "romania": "rou.1", "norway": "nor.1",
          "sweden": "swe.1", "finland": "fin.1", "ireland": "irl.1", "brazil": "bra.1", "argentina": "arg.1", "mexico": "mex.1",
-         "mls": "usa.1", "japan": "jpn.1", "china": "chn.1"}
+         "mls": "usa.1", "japan": "jpn.1", "china": "chn.1",
+         # extra leagues built from ESPN (tools/espn_leagues.py)
+         "saudi": "ksa.1", "a_league": "aus.1", "bra_b": "bra.2", "colombia": "col.1", "chile": "chi.1", "wsl": "eng.w.1"}
 DAYS = 8
 BACK = 3          # days of finished matches to collect
 

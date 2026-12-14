@@ -125,6 +125,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .row:hover{background:var(--chip)}
 .ko{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.25}
 .ko b{display:block;font-weight:500;color:var(--ink);font-size:11px;letter-spacing:.06em}
+.newlg{display:inline-block;font:600 9.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:2px 4px;margin-left:4px;vertical-align:1px}
 .teams{min-width:0}
 .teams div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .teams .fav{font-weight:600}
@@ -558,15 +559,16 @@ const CUP_ORDER=CUPS.map(c=>c[0]);
 const GROUPS=[
   ["all","All leagues",null],
   ["europe","Europe",["epl","championship","league_one","league_two","national_league","la_liga","segunda","serie_a","serie_b","bundesliga","bundesliga_2","ligue_1","ligue_2","scot_prem","scot_champ","scot_l1","scot_l2","eredivisie","belgium","primeira","super_lig","greece"]],
-  ["world","Rest of the world",["austria","denmark","switzerland","poland","romania","norway","sweden","finland","ireland","brazil","argentina","mexico","mls","japan","china"]],
+  ["world","Rest of the world",["austria","denmark","switzerland","poland","romania","norway","sweden","finland","ireland","brazil","argentina","mexico","mls","japan","china","saudi","a_league","bra_b","colombia","chile"]],
   ["top","Top flights",["epl","la_liga","serie_a","bundesliga","ligue_1"]],
   ["second","Second tiers",["championship","segunda","serie_b","bundesliga_2","ligue_2"]],
   ["eng","English lower",["championship","league_one","league_two","national_league"]],
   ["scot","Scotland",["scot_prem","scot_champ","scot_l1","scot_l2"]],
   ["more","More of Europe",["eredivisie","belgium","primeira","super_lig","greece"]],
   ["rest","Rest of Europe",["austria","denmark","switzerland","poland","romania","norway","sweden","finland","ireland"]],
-  ["americas","Americas & Asia",["brazil","argentina","mexico","mls","japan","china"]]];   // cups left out at Mark's request (too unpredictable); the cup code stays for the Claude version's refreshes
-const LEAGUE_ORDER=["epl","championship","league_one","league_two","national_league","la_liga","segunda","serie_a","serie_b","bundesliga","bundesliga_2","ligue_1","ligue_2","scot_prem","scot_champ","scot_l1","scot_l2","eredivisie","belgium","primeira","super_lig","greece","austria","denmark","switzerland","poland","romania","norway","sweden","finland","ireland","brazil","argentina","mexico","mls","japan","china"];
+  ["americas","Americas & Asia",["brazil","argentina","mexico","mls","japan","china","bra_b","colombia","chile","saudi","a_league"]],
+  ["espn","Extra leagues",["saudi","a_league","bra_b","colombia","chile","wsl"]]];   // cups left out at Mark's request (too unpredictable); the cup code stays for the Claude version's refreshes
+const LEAGUE_ORDER=["epl","championship","league_one","league_two","national_league","la_liga","segunda","serie_a","serie_b","bundesliga","bundesliga_2","ligue_1","ligue_2","scot_prem","scot_champ","scot_l1","scot_l2","eredivisie","belgium","primeira","super_lig","greece","austria","denmark","switzerland","poland","romania","norway","sweden","finland","ireland","brazil","argentina","mexico","mls","japan","china","saudi","a_league","bra_b","colombia","chile","wsl"];   // the last six come from ESPN (data/espn_leagues.json)
 const FAV_KEY="predictorFavs";
 let FAVS={teams:[],leagues:[]};try{const f=JSON.parse(localStorage.getItem(FAV_KEY)||"null");if(f&&Array.isArray(f.teams))FAVS={teams:f.teams,leagues:f.leagues||[]}}catch(e){}
 function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(FAVS))}catch(e){}}
@@ -926,9 +928,12 @@ function renderTabs(){
   [["all",state.group==="all"?"Every competition":state.group==="cups"?"Every cup":"All in group"],...codes.map(c=>[c,lgDoc(c).name])].forEach(([k,n])=>{
     const b=el("button",null,(k!=="all"&&isFavLeague(k)?"★ ":"")+n);b.type="button";b.setAttribute("aria-pressed",String(state.tab===k));
     if(k!=="all"&&state.leagues[k]&&staleDays(state.leagues[k])>7)b.append(el("span","stale","old table"));
+    if(k!=="all"&&isNewLg(state.leagues[k]))b.append(el("span","stale","new"));
     b.onclick=()=>{state.tab=k;state.open=null;savePrefs();render()};tabs.append(b);
   });
 }
+// extra ESPN leagues are labelled "new" for their first four weeks, and while teams have played fewer than 6 games on average
+function isNewLg(lg){if(!lg||lg.source!=="espn")return false;const st=lg.standings||[];const gp=st.length?st.reduce((a,t)=>a+t.w+t.d+t.l,0)/st.length:0;return gp<6||(!!lg.newUntil&&keyFmt.format(new Date())<lg.newUntil)}
 function staleDays(lg){if(!lg||!lg.asof)return 0;return Math.floor((Date.now()-new Date(lg.asof+"T12:00:00Z").getTime())/864e5)}
 /* ---------- Bet365 odds and the Bet Ledger link ---------- */
 const BET_LEDGER="https://claude.ai/artifact/JCCjAHSDJmBVtiE61KEGzV";
@@ -1056,7 +1061,7 @@ function matchEl(m){
   const {f,h,a,p,lg}=m; const L=pickLabel(m);
   const wrap=el("div","m"); wrap.id="m-"+cssId(f.id);
   const row=el("button","row"); row.setAttribute("aria-expanded",String(state.open===f.id));
-  const ko=el("div","ko"); ko.append(el("b",null,lg.short),document.createTextNode(timeFmt.format(m.start)));
+  const ko=el("div","ko"); const kb=el("b",null,lg.short);if(!m.cup&&isNewLg(lg))kb.append(el("span","newlg","new"));ko.append(kb,document.createTextNode(timeFmt.format(m.start)));
   const teams=el("div","teams");
   [[h,"H"],[a,"A"]].forEach(([t,s])=>{const d=el("div",p.pick===s?"fav":null);if(isFavTeam(t.lgCode||lg.code,t.abbr))d.append(el("span","star","★"));if(teamHit(t)){d.append(el("mark",null,t.team))}else d.append(document.createTextNode(t.team));d.append(el("span","pos",m.cup?(t.lgShort||""):ordinal(t.pos)));teams.append(d)});
   if(m.cup)teams.append(el("div","meta",p.through!=null?`${f.round?f.round+" · ":""}through: ${p.through>=.5?h.team:a.team} ${pct(Math.max(p.through,1-p.through))}`:`${f.round?f.round+" · ":""}${p.top[0].s} · BTTS ${pct(p.btts)}`));
@@ -1185,7 +1190,7 @@ ${feed}`;
 }
 
 /* ---------- track record ---------- */
-const LEAGUE_NAMES={epl:"Premier League",la_liga:"La Liga",serie_a:"Serie A",bundesliga:"Bundesliga",ligue_1:"Ligue 1",championship:"Championship",league_one:"League One",league_two:"League Two",national_league:"National League",segunda:"Segunda División",serie_b:"Serie B",bundesliga_2:"2. Bundesliga",ligue_2:"Ligue 2",scot_prem:"Scottish Premiership",scot_champ:"Scottish Championship",scot_l1:"Scottish League One",scot_l2:"Scottish League Two",eredivisie:"Eredivisie",belgium:"Belgian Pro League",primeira:"Primeira Liga",super_lig:"Süper Lig",greece:"Greek Super League",austria:"Austrian Bundesliga",denmark:"Danish Superliga",switzerland:"Swiss Super League",poland:"Ekstraklasa",romania:"Romanian Liga I",norway:"Eliteserien",sweden:"Allsvenskan",finland:"Veikkausliiga",ireland:"League of Ireland Premier",brazil:"Brasileirão Série A",argentina:"Argentine Primera División",mexico:"Liga MX",mls:"Major League Soccer",japan:"J1 League",china:"Chinese Super League"};
+const LEAGUE_NAMES={epl:"Premier League",la_liga:"La Liga",serie_a:"Serie A",bundesliga:"Bundesliga",ligue_1:"Ligue 1",championship:"Championship",league_one:"League One",league_two:"League Two",national_league:"National League",segunda:"Segunda División",serie_b:"Serie B",bundesliga_2:"2. Bundesliga",ligue_2:"Ligue 2",scot_prem:"Scottish Premiership",scot_champ:"Scottish Championship",scot_l1:"Scottish League One",scot_l2:"Scottish League Two",eredivisie:"Eredivisie",belgium:"Belgian Pro League",primeira:"Primeira Liga",super_lig:"Süper Lig",greece:"Greek Super League",austria:"Austrian Bundesliga",denmark:"Danish Superliga",switzerland:"Swiss Super League",poland:"Ekstraklasa",romania:"Romanian Liga I",norway:"Eliteserien",sweden:"Allsvenskan",finland:"Veikkausliiga",ireland:"League of Ireland Premier",brazil:"Brasileirão Série A",argentina:"Argentine Primera División",mexico:"Liga MX",mls:"Major League Soccer",japan:"J1 League",china:"Chinese Super League",saudi:"Saudi Pro League",a_league:"A-League Men",bra_b:"Brasileirão Série B",colombia:"Colombian Primera A",chile:"Chilean Primera División",wsl:"Women's Super League"};
 function scoreSet(list){
   let n=0,hit=0,brier=0,conf=0;
   list.forEach(x=>{const o=x.result.outcome;n++;if(x.pick===o)hit++;conf+=x.conf;
@@ -1806,9 +1811,22 @@ function applyLiveResults(data,lr){
     if(x)p.result={hs:x.hs,as:x.as,outcome:x.hs>x.as?"H":x.hs<x.as?"A":"X"}}));
   return n;
 }
+/* Extra leagues football-data.co.uk doesn't cover, built from ESPN every two hours by tools/espn_leagues.py.
+   The file holds each league's whole season, so it replaces the saved copy; prices and late results are then added as usual. */
+function applyEspnLeagues(data,ej){
+  let n=0;if(!data||!ej||!ej.leagues)return n;data.leagues=data.leagues||{};
+  for(const [c,L] of Object.entries(ej.leagues)){if(!L||!L.standings||!L.standings.length)continue;
+    const old=data.leagues[c];if(old&&old.source!=="espn")continue;   // never replace a football-data league
+    if(old&&old.updated===L.updated&&(old.matches||[]).length>=(L.matches||[]).length)continue;
+    data.leagues[c]=JSON.parse(JSON.stringify(L));n++}
+  return n;
+}
 async function loadLive(){
   if(!current)return;
   let ch=false;
+  try{const r=await fetch(LIVE_URL.replace("live_odds.json","espn_leagues.json")+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const ej=await r.json();
+    if(applyEspnLeagues(current,ej)){state.leagues=current.leagues;ch=true}}
+  }catch(e){}
   try{const r=await fetch(LIVE_URL+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const lo=await r.json();
     const st=applyLiveOdds(current,lo);if(st.priced||st.added){state.live={...st,at:lo.updated};ch=true}}
   }catch(e){}
@@ -1829,7 +1847,7 @@ function renderSport(){
   document.getElementById("atView").hidden=sport!=="auto";
   document.getElementById("tdView").hidden=sport!=="today";
   document.getElementById("rota").hidden=sport==="bets"||sport==="auto";
-  document.getElementById("tagline").textContent=sport==="bets"?"The Log · your bets, logged":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Today's movements. Occasionally messy.":"Football picks. Occasionally messy. · 37 leagues";
+  document.getElementById("tagline").textContent=sport==="bets"?"The Log · your bets, logged":sport==="auto"?"Auto bet · every strong pick at Bet365 odds":sport==="today"?"Today's movements. Occasionally messy.":"Football picks. Occasionally messy. · "+(LEAGUE_ORDER.filter(c=>state.leagues[c]).length||37)+" leagues";
   if(sport==="bets")btRender();
   if(sport==="auto")atRender();
   if(sport==="today")tdRender();
@@ -1844,8 +1862,8 @@ function tdRender(){
   for(const code of LEAGUE_ORDER){const L=state.leagues[code];if(!L)continue;let Rt;try{Rt=ratings(L)}catch(e){continue}
     for(const f of L.fixtures||[]){if(keyFmt.format(new Date(f.start))!==day||Date.parse(f.start)<now-6e5)continue;const h=Rt[f.home],a=Rt[f.away];if(!h||!a)continue;
       const p=predict(h,a,f.feed,f.odds,f.ou),m={f,lg:L,h,a,p};
-      if(p.pick!=="X"&&p.conf>=.6){const o=b365For(m);rows.push({sport:"Football",t:f.start,conf:p.conf,what:(p.pick==="H"?h.team:a.team)+" to win",sub:`${h.team} v ${a.team} · ${L.short||L.name}`+(o?` · Bet365 ${dec2(o)}`:""),go:"football"})}
-      const gp=goalsPick(p);if(gp&&gp.c>=.65){const o=f.b365ou&&f.b365ou[gp.k];rows.push({sport:"Goals",t:f.start,conf:gp.c,what:gp.name,sub:`${h.team} v ${a.team} · ${L.short||L.name}`+(o?` · Bet365 ${dec2(o)}`:""),go:"football"})}}}
+      if(p.pick!=="X"&&p.conf>=.6){const o=b365For(m);rows.push({sport:"Football",t:f.start,conf:p.conf,what:(p.pick==="H"?h.team:a.team)+" to win",sub:`${h.team} v ${a.team} · ${L.short||L.name}`+(isNewLg(L)?" (new league)":"")+(o?` · Bet365 ${dec2(o)}`:""),go:"football"})}
+      const gp=goalsPick(p);if(gp&&gp.c>=.65){const o=f.b365ou&&f.b365ou[gp.k];rows.push({sport:"Goals",t:f.start,conf:gp.c,what:gp.name,sub:`${h.team} v ${a.team} · ${L.short||L.name}`+(isNewLg(L)?" (new league)":"")+(o?` · Bet365 ${dec2(o)}`:""),go:"football"})}}}
   rows.sort((x,y)=>(x.t?0:1)-(y.t?0:1)||String(x.t).localeCompare(String(y.t))||y.conf-x.conf);
   const list=document.getElementById("tdList");list.replaceChildren();
   if(!rows.length)list.append(el("div","empty",`No strong picks ${td.day?"tomorrow":"left today"} yet. They fill in as fixtures and prices arrive.`));
@@ -1884,6 +1902,7 @@ function atBets(){
   entries.sort((a,b)=>(a[1].backtest?1:0)-(b[1].backtest?1:0)); // live picks win over replay picks of the same match
   for(const [id,x] of entries){
     const i=pickInfo(x,id),L=state.leagues[x.league];if(!i.date)continue;
+    if(L&&L.source==="espn")continue;   // extra ESPN leagues have no Bet365 prices, so they stay out of Auto bet and the accas
     const key=[x.league,i.date,i.h,i.a].join("|");if(seen.has(key))continue;
     const name=x.pick==="H"?i.hn:i.an,lg=L?L.name:(x.league||"").replace(/_/g," ");
     if(!x.result||!["H","X","A"].includes(x.result.outcome)){
