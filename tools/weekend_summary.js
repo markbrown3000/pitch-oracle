@@ -3,7 +3,8 @@
 const {chromium}=require("playwright");
 (async()=>{
   const b=await chromium.launch();const p=await b.newPage({locale:"en-GB",timezoneId:"Europe/London"});
-  await p.route("**/markbrown3000.github.io/**",r=>{const u=new URL(r.request().url());r.fulfill({path:process.cwd()+"/"+u.pathname.replace("/pitch-oracle/","")})});
+  await p.route("**/markbrown3000.github.io/**",r=>{const u=new URL(r.request().url()),f=process.cwd()+"/"+u.pathname.replace("/pitch-oracle/","");   // a data file not made yet answers 404, as on the site
+    require("fs").existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404,body:""})});
   await p.route(/^https?:\/\/(?!localhost|markbrown)/,r=>r.abort());
   await p.goto("http://localhost:8765/index.html");await p.waitForTimeout(15000);
   await p.click("#sport button[data-s=today]");await p.waitForTimeout(1500);

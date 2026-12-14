@@ -1,4 +1,5 @@
-# Fresh football prices every two hours: DraftKings' odds from ESPN's scoreboards (tools/soccer_odds.py).
+# Fresh football prices every two hours: DraftKings' odds from ESPN's scoreboards (tools/soccer_odds.py),
+# plus the extra leagues built from ESPN (tools/espn_leagues.py).
 name: Update live football odds
 on:
   schedule:
@@ -6,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/soccer_odds.py", ".github/workflows/update-live-odds.yml"]
+    paths: ["tools/soccer_odds.py", "tools/espn_leagues.py", ".github/workflows/update-live-odds.yml"]
 permissions:
   contents: write
 concurrency:
@@ -18,9 +19,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/soccer_odds.py
+      - name: Extra leagues from ESPN (results, fixtures and tables)
+        run: python3 tools/espn_leagues.py
+        continue-on-error: true
       - name: Save if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add data/live_odds.json data/live_odds_log.json data/espn_teams.json data/live_results.json
+          git add data/espn_leagues.json data/espn_leagues_cache.json 2>/dev/null || true   # missing only if the ESPN leagues step failed on its first run
           git diff --cached --quiet || (git commit -m "Update live football odds" && (git push || (git pull --rebase && git push)))
